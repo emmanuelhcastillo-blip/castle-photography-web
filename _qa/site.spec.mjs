@@ -63,15 +63,35 @@ test('session requests validate names and encode the package and location once',
   await expect(form.getByText('Escreva o seu nome para a mensagem.')).toBeHidden();
   await form.getByLabel('Pacote').selectOption({ label: 'Sessão completa — R$ 255' });
   await form.getByLabel('Local').selectOption('Centro');
-  await form.getByLabel('Horário').selectOption('Manhã cedo');
+  await form.getByLabel('Horário').selectOption('Manhã');
   const [request] = await Promise.all([
     page.waitForRequest(waRoute),
     form.getByRole('button', { name: 'Abrir WhatsApp' }).click()
   ]);
   const text = message(request.url());
-  for (const phrase of ['Ana & José', 'Sessão completa (R$ 255)', 'Centro', 'manhã cedo']) {
+  for (const phrase of ['Ana & José', 'Sessão completa (R$ 255)', 'Centro', 'Período: manhã.']) {
     expect(text).toContain(phrase);
   }
+});
+
+test('booking asks the client to choose morning or late afternoon', async ({ page }) => {
+  await acceptWhatsApp(page);
+  await page.goto('./#reservar');
+  const form = page.locator('#form-reserva');
+  const periods = form.getByLabel('Horário');
+  expect(await periods.locator('option:enabled').allTextContents()).toEqual(['Manhã', 'Fim de tarde']);
+  await expect(periods).toHaveValue('');
+  await form.getByLabel('Seu nome').fill('Ana');
+  await form.getByRole('button', { name: 'Abrir WhatsApp' }).click();
+  await expect(periods).toBeFocused();
+  await expect(form.getByText('Escolha manhã ou fim de tarde.')).toBeVisible();
+  await periods.selectOption('Fim de tarde');
+  await expect(form.getByText('Escolha manhã ou fim de tarde.')).toBeHidden();
+  const [request] = await Promise.all([
+    page.waitForRequest(waRoute),
+    form.getByRole('button', { name: 'Abrir WhatsApp' }).click()
+  ]);
+  expect(message(request.url())).toContain('Período: fim de tarde.');
 });
 
 test('editing has a separate request without booking details', async ({ page }) => {
@@ -120,6 +140,7 @@ test('a selected portfolio photo reaches the booking message and can be removed'
   await expect(page.getByText('Foto 01 do portfólio', { exact: true })).toBeHidden();
   await usePhoto();
   await page.getByLabel('Seu nome').fill('Ana');
+  await page.getByLabel('Horário').selectOption('Fim de tarde');
   const [request] = await Promise.all([
     page.waitForRequest(waRoute),
     page.getByRole('button', { name: 'Abrir WhatsApp' }).click()

@@ -87,6 +87,8 @@
   const name = document.getElementById('f-nome');
   const error = document.getElementById('f-nome-err');
   const packageSelect = document.getElementById('f-pacote');
+  const period = document.getElementById('f-hora');
+  const periodError = document.getElementById('f-hora-err');
   const reference = form.querySelector('.book__reference');
   const referenceStatus = reference.querySelector('[role="status"]');
   let referenceNumber = '';
@@ -106,6 +108,10 @@
     name.removeAttribute('aria-invalid');
     error.hidden = true;
   });
+  period.addEventListener('change', () => {
+    period.removeAttribute('aria-invalid');
+    periodError.hidden = true;
+  });
   form.addEventListener('submit', event => {
     const person = name.value.trim();
     if (!person) {
@@ -115,12 +121,18 @@
       name.focus();
       return;
     }
+    if (!period.value) {
+      event.preventDefault();
+      period.setAttribute('aria-invalid', 'true');
+      periodError.hidden = false;
+      period.focus();
+      return;
+    }
     const place = document.getElementById('f-local').value;
-    const time = document.getElementById('f-hora').value.toLocaleLowerCase('pt-BR');
-    const details = 'Local: ' + place + '. Horário: ' + time + '.';
+    const details = 'Local: ' + place + '. Período: ' + period.value.toLocaleLowerCase('pt-BR') + '.';
     const photo = referenceNumber ? ' Referência do portfólio: foto ' + referenceNumber + '.' : '';
     document.getElementById('f-text').value = 'Olá! Sou ' + person + '. Quero solicitar: ' +
-      packageSelect.value + '. ' + details + photo + ' Pode me passar os dias disponíveis?';
+      packageSelect.value + '. ' + details + photo + ' Podemos combinar o dia e a hora?';
   });
   form.hidden = false;
 

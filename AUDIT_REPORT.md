@@ -59,3 +59,22 @@ Los comandos y el servidor para repetir las pruebas están en el [README](README
 - GitHub Pages controla la caché de producción. Se versionaron las referencias al CSS y JS actuales para evitar mezclar el HTML nuevo con archivos anteriores. El robots.txt que controla el host vive en /robots.txt, fuera del alcance de este repositorio de proyecto. El sitemap está disponible bajo el subdirectorio y puede enviarse a Search Console. [Google Search Central](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt)
 - Para medir conversión en el futuro, contar aperturas de WhatsApp por origen y contabilizar reservas confirmadas por semana. Una apertura y una reserva son eventos distintos. Los conteos pueden ser agregados, con retención limitada y sin guardar nombre, contenido del mensaje, teléfono del visitante o identificadores de seguimiento. La medición queda como propuesta para revisión de LGPD.
 - Un comparador antes/después requiere pares originales y autorizados de la misma foto. Una sección de testimonios requiere material verificable y permiso para publicarlo.
+
+## Ajuste posterior de agenda y dirección visual
+
+Referencia publicada [f9cdc0e](https://github.com/emmanuelhcastillo-blip/castle-photography-web/commit/f9cdc0ee265e1833ec5ca88f546fa40866dea072).
+
+- El selector de sesiones pide elegir Manhã o Fim de tarde. El mensaje de WhatsApp indica el período elegido y deja el día y la hora para confirmar en conversación. La página histórica y las preguntas frecuentes usan los mismos dos períodos.
+- La galería conserva el encuadre completo de cada fotografía. Las alturas y posiciones varían en la tira, los filtros usan un subrayado y los números quedan fuera de las imágenes. En la ampliación, la foto y sus controles se presentan sobre un fondo de proyección.
+- La portada móvil recupera la alineación asimétrica de la marca y las dos frases del titular. Las fotos de «Como funciona» y «Câmara escura» conservan sus proporciones. También se suavizó el grano, se corrigieron los saltos de línea en edición, se ajustaron las perforaciones de los ingressos y se acercó el formulario a la introducción de reserva.
+
+| Vista | Antes | Después |
+| --- | --- | --- |
+| Portada móvil | [Captura](_qa/evidence/hero-before.webp) | [Captura](_qa/evidence/hero-after.webp) |
+| Portafolio móvil | [Captura](_qa/evidence/gallery-before.webp) | [Captura](_qa/evidence/gallery-after.webp) |
+| Reserva móvil | [Captura](_qa/evidence/booking-before.webp) | [Captura](_qa/evidence/booking-after.webp) |
+| Edición en escritorio | [Captura](_qa/evidence/editing-before.webp) | [Captura](_qa/evidence/editing-after.webp) |
+
+La revisión pasó 45 pruebas en Chromium, Firefox y WebKit. La prueba de agenda verifica las dos opciones, la validación sin selección y el texto que se abre en WhatsApp.
+
+Las capturas son evidencias de navegador. Los archivos fotográficos usados por la página son los mismos del despliegue de referencia.
