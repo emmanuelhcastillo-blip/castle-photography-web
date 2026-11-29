@@ -4,29 +4,27 @@
 (function () {
   const canvas = document.getElementById('lens');
   if (!canvas) return;
-  const box = canvas.parentElement, img = box.querySelector('img');
+  const box = canvas.parentElement, img = box.querySelector('img'), stage = box.closest('.hero') || box;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false });
   if (!gl) return;
 
   const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }`;
   const fs = `precision mediump float;
-  varying vec2 v; uniform sampler2D t; uniform vec2 res, ires, m; uniform float time, hov;
+  varying vec2 v; uniform sampler2D t; uniform vec2 res, ires, m, pos; uniform float time, hov;
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main(){
-    /* cover the frame like object-fit: cover, kept at 62% across */
+    /* cover the frame exactly like the CSS object-fit and object-position of the photograph */
     float rc = res.x / res.y, ri = ires.x / ires.y;
     vec2 s = rc > ri ? vec2(1., ri / rc) : vec2(rc / ri, 1.);
-    vec2 off = vec2((1. - s.x) * .62, (1. - s.y) * .5);
+    vec2 off = vec2((1. - s.x) * pos.x, (1. - s.y) * pos.y);
     vec2 uv = v * s + off;
-    /* focus breathing */
-    uv = (uv - .5) * (1. - .012 * sin(time * .35)) + .5;
     /* the lens under the pointer */
     vec2 d = v - m; d.x *= rc;
     float r = length(d);
     float f = smoothstep(.42, 0., r) * hov;
-    uv -= d * f * .06 / max(rc, 1.);
-    float ca = .006 * f + .0012;
+    uv -= d * f * .025 / max(rc, 1.);
+    float ca = .005 * f + .001;
     vec2 dir = normalize(d + 1e-4);
     float cr = texture2D(t, uv + dir * ca).r;
     float cg = texture2D(t, uv).g;
@@ -51,7 +49,7 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const U = n => gl.getUniformLocation(pr, n);
-  const uRes = U('res'), uI = U('ires'), uM = U('m'), uT = U('time'), uH = U('hov');
+  const uRes = U('res'), uI = U('ires'), uM = U('m'), uT = U('time'), uH = U('hov'), uP = U('pos');
 
   let ready = false, visible = true, raf = 0;
   const mouse = { x: .5, y: .5, tx: .5, ty: .5, h: 0, th: 0 };
@@ -68,6 +66,8 @@
     const w = box.clientWidth, h = box.clientHeight;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uRes, canvas.width, canvas.height);
+    const op = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    gl.uniform2f(uP, isNaN(op[0]) ? .5 : op[0], isNaN(op[1]) ? .5 : op[1]);
   }
   function loop(t) {
     raf = 0;
@@ -77,8 +77,8 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     raf = requestAnimationFrame(loop);
   }
-  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width; mouse.ty = (e.clientY - r.top) / r.height; mouse.th = 1; });
-  box.addEventListener('pointerleave', () => { mouse.th = 0; });
+  stage.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width; mouse.ty = (e.clientY - r.top) / r.height; mouse.th = 1; });
+  stage.addEventListener('pointerleave', () => { mouse.th = 0; });
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(box);
   addEventListener('resize', () => ready && size());
   if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
