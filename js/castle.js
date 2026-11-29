@@ -80,7 +80,7 @@
     if (lensRequested || event.pointerType !== 'mouse' || !lensMedia.matches || navigator.connection?.saveData) return;
     lensRequested = true;
     const pointer = { clientX: event.clientX, clientY: event.clientY };
-    import('./lens.js').then(({ attachLens }) => attachLens(print, lensMedia, pointer)).catch(() => {});
+    import('./lens.js?v=20261129').then(({ attachLens }) => attachLens(print, lensMedia, pointer)).catch(() => {});
   }, { passive: true });
 
   const form = document.getElementById('form-reserva');
