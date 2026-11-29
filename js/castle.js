@@ -227,7 +227,7 @@
   if (ab) {
     const NS = 'http://www.w3.org/2000/svg', bl = [];
     for (let i = 0; i < 6; i++) { const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `rotate(${i * 60})`); const pth = document.createElementNS(NS, 'path'); pth.setAttribute('class', 'blade'); pth.setAttribute('d', 'M -6 -4 L 92 -62 A 108 108 0 0 1 98 44 Z'); g.appendChild(pth); ab.appendChild(g); bl.push(pth); }
-    gsap.fromTo(bl, { x: 0, rotation: 0 }, { x: 46, rotation: 26, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.about__stage', start: 'top 80%', end: 'center 40%', scrub: true } });
+    gsap.fromTo(bl, { x: 0, rotation: 0 }, { x: 24, rotation: 22, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.about__stage', start: 'top 80%', end: 'center 40%', scrub: true } });
     gsap.to('.about__iris', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
   }
   gsap.fromTo('.about__name', { xPercent: -8 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
