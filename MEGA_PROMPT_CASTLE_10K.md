@@ -112,7 +112,7 @@ El sitio es una película. Cada sección es una escena con número de toma, time
 - Primera persona y frases cortas, como hablaría Emmanuel. Cero palabras de agencia: nada de "soluções", "elevar", "experiências únicas" ni "transformar sua marca".
 - Mantén el titular actual. Prueba también este alternativo para A/B: "Você não precisa saber posar. Só precisa aparecer."
 - Pies de foto con datos reales: "Lago do Parque Anauá · 17h40 · 85 mm".
-- Muestra la prueba social real (23,6 mil seguidores, entrega en 48 h, PT/ES). No inventes testimonios: si no existen, la sección no va.
+- Muestra la prueba social real («Mais de 23 mil seguidores» en @castleeee_ed, entrega en 48 h, PT/ES). No inventes testimonios: si no existen, la sección no va.
 
 ## 9. CHECKLIST ANTI-IA (todo tiene que pasar antes de entregar)
 
