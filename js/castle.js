@@ -49,7 +49,7 @@
   let last = null;
   function openLb(btn) {
     const img = btn.querySelector('img'); last = img;
-    const go = () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbNo.textContent = 'Castle Photography · ' + btn.dataset.no; lb.classList.add('open'); lb.querySelector('.lb__close').focus(); };
+    const go = () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lbNo.textContent = /^\d+$/.test(btn.dataset.no) ? 'Castle Photography · ' + btn.dataset.no : btn.dataset.no; lb.classList.add('open'); lb.querySelector('.lb__close').focus(); };
     if (document.startViewTransition && !reduce) {
       img.style.viewTransitionName = 'lbimg';
       const vt = document.startViewTransition(() => { img.style.viewTransitionName = ''; lbImg.style.viewTransitionName = 'lbimg'; go(); });
@@ -65,7 +65,7 @@
       vt.finished.then(() => { last.style.viewTransitionName = ''; });
     } else done();
   }
-  document.querySelectorAll('.frame').forEach(f => f.addEventListener('click', () => openLb(f)));
+  document.querySelectorAll('.frame, .cover').forEach(f => f.addEventListener('click', () => openLb(f)));
   lb.addEventListener('click', closeLb);
   addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
 
@@ -262,6 +262,30 @@
     tray.style.setProperty('--dev-z', (1.12 - d * .12).toFixed(3));
     room.style.setProperty('--glow', (.2 + Math.sin(p * Math.PI) * .5).toFixed(3));
   } });
+
+  /* ---------- the edit print changes with the row being read */
+  const prints = gsap.utils.toArray('.edit__print img');
+  let cyc = null;
+  const showPrint = spec => {
+    clearInterval(cyc); const list = spec.split(',').map(Number); let k = 0;
+    const set = n => prints.forEach((im, i) => im.classList.toggle('is-on', i === n));
+    set(list[0]); if (list.length > 1) cyc = setInterval(() => set(list[++k % list.length]), 1800);
+  };
+  gsap.utils.toArray('.edit-list li[data-show]').forEach(li => {
+    ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: s => s.isActive && showPrint(li.dataset.show) });
+    li.addEventListener('pointerenter', () => showPrint(li.dataset.show));
+  });
+
+  /* ---------- covers fan open as they arrive */
+  gsap.from('.cover', { y: 120, rotate: (i) => [-14, 0, 14][i], opacity: 0, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.covers__stage', start: 'top 80%' } });
+
+  /* ---------- the wide band opens from a letterbox to the whole screen */
+  mm.add('(min-width: 981px)', () => {
+    const fr = document.querySelector('.band__frame'), st = { i: 18, x: 14, s: 1.18 };
+    const t = gsap.to(st, { i: 0, x: 0, s: 1, ease: 'none', onUpdate: () => { fr.style.setProperty('--bi', st.i + '%'); fr.style.setProperty('--bx', st.x + '%'); fr.style.setProperty('--bs', st.s); },
+      scrollTrigger: { trigger: '.band', start: 'top 70%', end: 'bottom bottom', scrub: true } });
+    return () => t.scrollTrigger && t.scrollTrigger.kill();
+  });
 
   addEventListener('load', () => ScrollTrigger.refresh());
 
