@@ -4,7 +4,7 @@
 (function () {
   const canvas = document.getElementById('lens');
   if (!canvas) return;
-  const box = canvas.parentElement, img = box.querySelector('img'), stage = box.closest('.hero') || box;
+  const box = canvas.parentElement, img = box.querySelector('img'), stage = box;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false });
   if (!gl) return;

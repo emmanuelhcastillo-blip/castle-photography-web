@@ -135,13 +135,14 @@
   /* ---------- loader: six blades of an aperture, the count follows the real load */
   const intro = root.classList.contains('js-intro');
   const heroIn = gsap.timeline({ paused: true, defaults: { ease } })
-    .fromTo('.hero__bg, .hero__cut', { scale: 1.35 }, { scale: 1, duration: 2.2 }, 0)
-    .fromTo('.hero__word b', { yPercent: 105 }, { yPercent: 0, duration: 1.6 }, .25)
-    .fromTo('.hero__sub', { opacity: 0, letterSpacing: '2.2em' }, { opacity: 1, letterSpacing: '1.02em', duration: 1.8 }, .45)
+    .fromTo('.hero__castle', { yPercent: 105 }, { yPercent: 0, duration: 1.6 }, 0)
+    .fromTo('.hero__photo', { opacity: 0, letterSpacing: '2.2em' }, { opacity: 1, letterSpacing: '1.06em', duration: 1.8 }, .2)
+    .fromTo('.hero__print', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'expo.inOut' }, .3)
+    .fromTo('.hero__print img, .hero__print canvas', { scale: 1.3 }, { scale: 1, duration: 2 }, .3)
     .fromTo('.hero h1 .wi', { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: .05 }, .6)
     .fromTo('.hero [data-fade]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .08 }, .8)
     .fromTo('.nav', { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, .9);
-  gsap.set('.hero__word', { overflow: 'clip' });
+  gsap.set('.hero__type', { overflow: 'clip' });
 
   if (intro) {
     try { sessionStorage.setItem('castle-intro', '1'); } catch (e) {}
@@ -178,16 +179,16 @@
   /* ---------- the opening shot: as you leave it, the frame goes cinemascope and the name grows */
   mm.add('(min-width: 981px)', () => {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: .8, anticipatePin: 1 } });
-    tl.to('.bar', { height: '12vh', duration: 1 }, 0)
-      .to('.hero__type', { scale: 1.22, yPercent: -6, duration: 1 }, 0)
-      .to('.hero__front', { yPercent: -4, opacity: .0, duration: .7 }, 0)
-      .to('.hero__bg, .hero__cut', { scale: 1.08, duration: 1 }, 0)
+    tl.to('.bar', { height: '11vh', duration: 1 }, 0)
+      .to('.hero__castle', { scale: 1.18, yPercent: -8, opacity: .35, duration: 1 }, 0)
+      .to('.hero__photo', { letterSpacing: '1.8em', opacity: 0, duration: .8 }, 0)
+      .to('.hero__print', { yPercent: -10, rotate: -2, duration: 1 }, 0)
       .to('.hero__ui', { opacity: 0, y: -40, duration: .5 }, 0)
       .to('.scroll-cue', { opacity: 0, duration: .2 }, 0);
     return () => tl.scrollTrigger && tl.scrollTrigger.kill();
   });
   mm.add('(max-width: 980px)', () => {
-    const t = gsap.to('.hero__type', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    const t = gsap.to('.hero__castle', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     return () => t.scrollTrigger && t.scrollTrigger.kill();
   });
 
@@ -222,6 +223,13 @@
   });
   gsap.utils.toArray('.step__n').forEach(n => gsap.fromTo(n, { yPercent: 40 }, { yPercent: -40, ease: 'none', scrollTrigger: { trigger: n.parentElement, scrub: true } }));
   gsap.fromTo('.about__me', { yPercent: 12 }, { yPercent: -3, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+  const ab = document.querySelector('.about__iris .blades');
+  if (ab) {
+    const NS = 'http://www.w3.org/2000/svg', bl = [];
+    for (let i = 0; i < 6; i++) { const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `rotate(${i * 60})`); const pth = document.createElementNS(NS, 'path'); pth.setAttribute('class', 'blade'); pth.setAttribute('d', 'M -6 -4 L 92 -62 A 108 108 0 0 1 98 44 Z'); g.appendChild(pth); ab.appendChild(g); bl.push(pth); }
+    gsap.fromTo(bl, { x: 0, rotation: 0 }, { x: 46, rotation: 26, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.about__stage', start: 'top 80%', end: 'center 40%', scrub: true } });
+    gsap.to('.about__iris', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+  }
   gsap.fromTo('.about__name', { xPercent: -8 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
   gsap.fromTo('.foot__word span', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
 
@@ -281,12 +289,4 @@
     t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg'); t.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5) * -10 + 'deg'); });
     t.addEventListener('pointerleave', () => { t.style.setProperty('--tx', '0deg'); t.style.setProperty('--ty', '0deg'); });
   });
-  const peek = document.querySelector('.peek'), peekImg = peek.querySelector('img');
-  gsap.set(peek, { xPercent: -50, yPercent: -50, scale: .85 });
-  const px = gsap.quickTo(peek, 'x', { duration: .6, ease: 'power3' }), py = gsap.quickTo(peek, 'y', { duration: .6, ease: 'power3' });
-  const list = document.querySelector('.edit-list');
-  list.addEventListener('pointermove', e => { px(e.clientX + 40); py(e.clientY); });
-  list.querySelectorAll('li').forEach(li => li.addEventListener('pointerenter', () => { peekImg.src = li.dataset.peek; }));
-  list.addEventListener('pointerenter', () => gsap.to(peek, { opacity: 1, scale: 1, rotate: -3, duration: .5, ease }));
-  list.addEventListener('pointerleave', () => gsap.to(peek, { opacity: 0, scale: .85, rotate: 0, duration: .35, ease: 'power2.out' }));
 })();

@@ -11,7 +11,7 @@
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-motion');
     try{if(!sessionStorage.getItem('castle-intro'))d.classList.add('js-intro')}catch(e){}}})();
 </script>
-<meta name="description" content="Retratos e ensaios com cor de cinema em Boa Vista, Roraima. Mini sessão por R$ 127, fotos editadas em até 48 horas. Atendimento em português e espanhol.">
+<meta name="description" content="Fotografia de retratos e ensaio fotográfico em Boa Vista, Roraima, com cor de cinema. Mini sessão por R$ 127, fotos editadas em até 48 horas. Atendimento em português e espanhol.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="G_rCC276OLou5ezaExtLchkbzGqF0SaQuT9Z08ayGP4">
 <meta name="author" content="Emmanuel H. Castillo">
@@ -98,7 +98,7 @@
 </script>
 <link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/foto-hero-cut.webp" as="image">
+<link rel="preload" as="image" href="img/foto-hero-1200.webp" imagesrcset="img/foto-hero-1200.webp 1200w, img/foto-hero.webp 1800w" imagesizes="(max-width: 980px) 92vw, 62vh">
 <link rel="stylesheet" href="css/castle.css">
 <script defer src="js/vendor/gsap.min.js"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js"></script>
@@ -133,34 +133,26 @@
 </header>
 
 <main id="conteudo">
-  <section class="hero" id="top" aria-labelledby="hero-h" data-cursor="Olhar">
-    <div class="hero__layer hero__bg">
-      <img src="img/foto-hero.webp" alt="" width="1080" height="1080" fetchpriority="high">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__type" aria-hidden="true"><span class="hero__castle">Castle</span><span class="hero__photo">Photography</span></div>
+    <figure class="hero__print" data-cursor="Olhar">
+      <img src="img/foto-hero.webp" srcset="img/foto-hero-1200.webp 1200w, img/foto-hero.webp 1800w" sizes="(max-width: 980px) 92vw, 62vh" alt="Mulher de vestido vermelho sentada num píer de madeira sobre a água agitada" width="1800" height="1800" fetchpriority="high">
       <canvas id="lens" aria-hidden="true"></canvas>
-    </div>
-    <div class="hero__layer hero__type" aria-hidden="true">
-      <div class="hero__word"><b>Castle</b></div>
-    </div>
-    <div class="hero__layer hero__cut" aria-hidden="true"><img src="img/foto-hero-cut.webp" alt="" width="1080" height="1080"></div>
-    <div class="hero__layer hero__front" aria-hidden="true"><div class="hero__sub">Photography</div></div>
-    <div class="hero__shade" aria-hidden="true"></div>
+      <figcaption class="hero__edge" aria-hidden="true"><span>Castle Photography</span><span>Boa Vista · RR</span></figcaption>
+    </figure>
     <div class="hero__ui">
-      <div>
-        <span class="slate" data-fade>Fotógrafo de retratos em Boa Vista, Roraima</span>
-        <h1 id="hero-h" data-split><span class="sr-only">Castle Photography. </span>Me dê um olhar. <em>Eu crio o seu mundo.</em></h1>
+      <span class="slate" data-fade>Fotógrafo de retratos em Boa Vista, Roraima</span>
+      <h1 id="hero-h" data-split><span class="sr-only">Castle Photography. </span>Me dê um olhar. <em>Eu crio o seu mundo.</em></h1>
+      <p data-fade>Retratos e ensaios com cor de cinema no Parque Anauá, na Orla e no Centro. Você não precisa saber posar: eu dirijo a sessão e entrego as fotos em até 48 horas.</p>
+      <div class="hero__btns" data-fade>
+        <a class="btn btn--red" href="#reservar" data-magnetic>Reservar pelo WhatsApp <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a class="btn btn--light" href="#precos" data-magnetic>Ver preços</a>
       </div>
-      <div class="hero__aside">
-        <p data-fade>Retratos e ensaios com cor de cinema no Parque Anauá, na Orla e no Centro. Você não precisa saber posar: eu dirijo a sessão e entrego as fotos em até 48 horas.</p>
-        <div class="hero__btns" data-fade>
-          <a class="btn btn--red" href="#reservar" data-magnetic>Reservar pelo WhatsApp <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-          <a class="btn btn--light" href="#precos" data-magnetic>Ver preços</a>
-        </div>
-        <dl class="facts" data-fade>
-          <div><dt>R$ 127</dt><dd>Mini sessão</dd></div>
-          <div><dt>48 h</dt><dd>Entrega</dd></div>
-          <div><dt>PT / ES</dt><dd>Atendimento</dd></div>
-        </dl>
-      </div>
+      <dl class="facts" data-fade>
+        <div><dt>R$ 127</dt><dd>Mini sessão</dd></div>
+        <div><dt>48 h</dt><dd>Entrega</dd></div>
+        <div><dt>PT / ES</dt><dd>Atendimento</dd></div>
+      </dl>
     </div>
     <div class="bars" aria-hidden="true"><div class="bar bar--t"></div><div class="bar bar--b"><span>Um filme de Emmanuel H. Castillo</span><span>Castle Photography</span><span>Boa Vista, Roraima</span></div></div>
     <span class="scroll-cue" aria-hidden="true"></span>
@@ -190,8 +182,10 @@
         <button class="frame" type="button" data-cursor="Ver" data-no="08"><img src="img/foto-veu.webp" alt="Mulher com véu de renda branca cobrindo metade do rosto" width="669" height="1004" loading="lazy" decoding="async"><span class="frame__no">08</span></button>
         <button class="frame" type="button" data-cursor="Ver" data-no="09"><img src="img/foto-sapatilha.webp" srcset="img/foto-sapatilha-800.webp 800w, img/foto-sapatilha.webp 1050w" sizes="(max-width: 980px) 70vw, 34vw" alt="Homem segurando uma sapatilha de balé diante do rosto" width="1050" height="1400" loading="lazy" decoding="async"><span class="frame__no">09</span></button>
         <button class="frame" type="button" data-cursor="Ver" data-no="10"><img src="img/foto-camisa.webp" srcset="img/foto-camisa-800.webp 800w, img/foto-camisa.webp 1050w" sizes="(max-width: 980px) 70vw, 34vw" alt="Jovem de óculos redondos e camisa branca, fundo cinza" width="1050" height="1400" loading="lazy" decoding="async"><span class="frame__no">10</span></button>
-        <button class="frame" type="button" data-cursor="Ver" data-no="11"><img src="img/foto-trancas-s.webp" alt="Retrato de mulher com tranças longas" width="558" height="900" loading="lazy" decoding="async"><span class="frame__no">11</span></button>
+        <button class="frame" type="button" data-cursor="Ver" data-no="11"><img src="img/foto-trancas.webp" alt="Retrato de mulher com tranças longas" width="1116" height="1800" loading="lazy" decoding="async"><span class="frame__no">11</span></button>
         <button class="frame" type="button" data-cursor="Ver" data-no="12"><img src="img/foto-duas.webp" srcset="img/foto-duas-800.webp 800w, img/foto-duas.webp 1050w" sizes="(max-width: 980px) 70vw, 34vw" alt="Duas mulheres abraçadas olhando para a câmera" width="1050" height="1400" loading="lazy" decoding="async"><span class="frame__no">12</span></button>
+        <button class="frame" type="button" data-cursor="Ver" data-no="13"><img src="img/foto-lago.webp" srcset="img/foto-lago-800.webp 800w, img/foto-lago.webp 1080w" sizes="(max-width: 980px) 70vw, 34vw" alt="Rapaz sem camisa agachado entre pneus à beira de um lago" width="1080" height="1080" loading="lazy" decoding="async"><span class="frame__no">13</span></button>
+        <button class="frame" type="button" data-cursor="Ver" data-no="14"><img src="img/foto-tule.webp" alt="Retrato de corpo inteiro com vestido de tule preto e luvas, rosto pintado de vermelho" width="1200" height="1600" loading="lazy" decoding="async"><span class="frame__no">14</span></button>
       </div>
     </div>
     <div class="roll__foot small"><span>Mais trabalhos no Instagram</span><span class="roll__progress" aria-hidden="true"><i></i></span><a class="ulink" href="https://www.instagram.com/castle.photography.bv">@castle.photography.bv</a></div>
@@ -213,8 +207,8 @@
       <h2 class="d" id="como-h" data-split>Da conversa às fotos <span class="soft">em 3 passos</span></h2>
     </div>
     <ol class="steps">
-      <li class="step"><span class="step__n" aria-hidden="true">1</span><div class="step__img" data-clip><img src="img/foto-street-800.webp" alt="Homem de boné diante de uma coluna antiga" width="800" height="1067" loading="lazy" data-parallax></div><h3>Reserve pelo WhatsApp</h3><p>Escolha o pacote e combinamos local, looks e horário. A data fica sua com 50% de sinal no Pix.</p></li>
-      <li class="step"><span class="step__n" aria-hidden="true">2</span><div class="step__img" data-clip><img src="img/foto-lago-800.webp" alt="Rapaz agachado entre pneus à beira de um lago" width="800" height="800" loading="lazy" data-parallax></div><h3>Viva a sessão</h3><p>Conversa, direção leve e a cidade como cenário. Nada de poses duras: você se move e eu guio.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">1</span><div class="step__img" data-clip><img src="img/foto-yenis.webp" alt="Mulher de vestido preto sentada numa cadeira antiga, sorrindo de leve" width="1200" height="1200" loading="lazy" data-parallax></div><h3>Reserve pelo WhatsApp</h3><p>Escolha o pacote e combinamos local, looks e horário. A data fica sua com 50% de sinal no Pix.</p></li>
+      <li class="step"><span class="step__n" aria-hidden="true">2</span><div class="step__img" data-clip><img src="img/foto-sorriso.webp" alt="Mulher rindo de olhos fechados, com pintura azul no rosto" width="1200" height="1799" loading="lazy" data-parallax></div><h3>Viva a sessão</h3><p>Conversa, direção leve e a cidade como cenário. Nada de poses duras: você se move e eu guio.</p></li>
       <li class="step"><span class="step__n" aria-hidden="true">3</span><div class="step__img" data-clip><img src="img/foto-colina-800.webp" alt="Mulher sentada no alto de uma colina de capim dourado" width="800" height="1067" loading="lazy" data-parallax></div><h3>Receba as fotos</h3><p>Editadas à mão, com cor de cinema, em no máximo 48 horas, numa galeria online.</p></li>
     </ol>
   </section>
@@ -250,12 +244,15 @@
       <h2 class="d" id="edicao-h" data-split>Já tem as fotos? <span class="soft">Eu edito</span></h2>
       <p class="small" data-fade>Mande o material pelo WhatsApp e receba o orçamento sem compromisso.</p>
     </div>
-    <ul class="edit-list">
-      <li data-peek="img/foto-fumaca-800.webp"><span class="n">01</span><h3>Edição de fotografia</h3><p>Cor de cinema, grão de filme e pele com textura real.</p><span class="thumb"><img src="img/foto-fumaca-800.webp" alt="" loading="lazy" width="800" height="800"></span></li>
-      <li data-peek="img/foto-praca-800.webp"><span class="n">02</span><h3>Colorização</h3><p>Fotos antigas de família ganham cor e nova vida.</p><span class="thumb"><img src="img/foto-praca-800.webp" alt="" loading="lazy" width="800" height="533"></span></li>
-      <li data-peek="img/foto-tule-s.webp"><span class="n">03</span><h3>Restauração digital</h3><p>Fotos escuras ou tremidas recuperadas, sem o que distrai.</p><span class="thumb"><img src="img/foto-tule-s.webp" alt="" loading="lazy" width="675" height="900"></span></li>
-      <li data-peek="img/foto-vento-800.webp"><span class="n">04</span><h3>Edição de vídeos</h3><p>Reels, clipes e vídeos de família com ritmo e cor de cinema.</p><span class="thumb"><img src="img/foto-vento-800.webp" alt="" loading="lazy" width="800" height="452"></span></li>
-    </ul>
+    <div class="edit">
+      <ul class="edit-list">
+        <li><span class="n">01</span><h3>Edição de fotografia</h3><p>Cor de cinema, grão de filme e pele com textura real.</p></li>
+        <li><span class="n">02</span><h3>Colorização</h3><p>Fotos antigas de família ganham cor e nova vida.</p></li>
+        <li><span class="n">03</span><h3>Restauração digital</h3><p>Fotos escuras ou tremidas recuperadas, sem o que distrai.</p></li>
+        <li><span class="n">04</span><h3>Edição de vídeos</h3><p>Reels, clipes e vídeos de família com ritmo e cor de cinema.</p></li>
+      </ul>
+      <figure class="edit__print" data-clip><img src="img/foto-fumaca.webp" srcset="img/foto-fumaca-800.webp 800w, img/foto-fumaca.webp 1080w" sizes="(max-width: 980px) 90vw, 30vw" alt="Retrato editado em fundo preto, com fumaça branca e maquiagem vermelha" width="1080" height="1080" loading="lazy"></figure>
+    </div>
     <div class="edit-cta"><a class="btn" href="https://wa.me/5595991476397?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20edi%C3%A7%C3%A3o." data-magnetic>Pedir orçamento</a></div>
   </section>
 
@@ -263,7 +260,7 @@
     <div class="about">
       <div class="about__stage">
         <p class="about__name" aria-hidden="true">Emmanuel</p>
-        <div class="about__back" data-clip><img src="img/foto-praca-800.webp" alt="Praça com prédios coloniais ao entardecer" width="800" height="533" loading="lazy" data-parallax></div>
+        <svg class="about__iris" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="98" class="ring"/><g class="blades"></g></svg>
         <img class="about__me" src="img/emmanuel.webp" alt="Emmanuel H. Castillo apontando a câmera para quem olha" width="889" height="1037" loading="lazy" data-cursor="Olá">
       </div>
       <div class="about__text">
@@ -343,6 +340,5 @@
 </footer>
 
 <div class="lb" role="dialog" aria-modal="true" aria-label="Foto em tamanho grande"><img alt=""><span class="lb__no"></span><button class="lb__close" type="button" aria-label="Fechar">&times;</button></div>
-<div class="peek" aria-hidden="true"><img alt=""></div>
 </body>
 </html>
