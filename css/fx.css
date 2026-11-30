@@ -264,3 +264,14 @@
 .foot__word span:first-child { background: linear-gradient(100deg, #2a2e34 0%, #8b9199 28%, #3b4047 46%, #c2c6cb 62%, #50555c 80%, #9ba1a8 100%); -webkit-background-clip: text; background-clip: text; }
 [data-theme="dark"] .foot__word span:first-child { background: linear-gradient(100deg, #f4f5f6 0%, #9ea3aa 28%, #e6e8ea 46%, #6d727a 62%, #f1f2f3 80%, #b4b8bd 100%); -webkit-background-clip: text; background-clip: text; }
 @media (max-width: 980px) { .about__mark { width: 74%; right: -2%; top: 22%; } .about__me { width: 62% !important; } }
+
+/* ---------- the name, signed like a print */
+@font-face { font-family: "Mrs Saint Delafield"; font-style: normal; font-display: swap; font-weight: 400; src: url("../fonts/mrs-saint-delafield-latin-400-normal.woff2") format("woff2"); }
+.about__name { top: 0 !important; left: -1% !important; text-transform: none !important; }
+.about__name span { font: 400 clamp(120px, 12.4vw, 220px)/.95 "Mrs Saint Delafield", "Snell Roundhand", cursive; color: var(--ink); letter-spacing: 0; padding: .05em .25em .12em .08em; display: block; }
+.about__name em { font: 400 clamp(11px, 1vw, 14px)/1 var(--display) !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: .42em; color: var(--accent); margin: -.2em 0 0 3.2em !important; }
+@media (max-width: 980px) { .about__name span { font-size: 27vw; } .about__name em { margin-left: 2.2em !important; } }
+@media (min-width: 981px) { .about__name em { margin-top: -2.4em !important; } }
+
+/* legible gold on paper */
+:root:not([data-theme="dark"]) { --gold: #7a5516; }
