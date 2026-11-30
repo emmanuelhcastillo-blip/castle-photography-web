@@ -281,6 +281,12 @@
   });
 
   /* ---------- collaboration tiers draw their icons as they arrive */
+  const igc = document.querySelector('.igcard');
+  if (igc) ScrollTrigger.create({ trigger: igc, start: 'top 80%', once: true, onEnter: () => {
+    igc.classList.add('is-in');
+    const b = igc.querySelector('[data-count]'), n = { v: 0 }, end = +b.dataset.count;
+    gsap.to(n, { v: end, duration: 2.2, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(n.v).toLocaleString('pt-BR'); } });
+  } });
   gsap.utils.toArray('.tier').forEach(t => ScrollTrigger.create({ trigger: t, start: 'top 85%', once: true, onEnter: () => t.classList.add('is-in') }));
 
   /* ---------- covers fan open as they arrive */
