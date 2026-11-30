@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://emmanuelhcastillo-blip.github.io/castle-photography-web/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://emmanuelhcastillo-blip.github.io/castle-photography-web/img/foto-hero.webp</image:loc></image:image>
@@ -16,7 +16,7 @@
   </url>
   <url>
     <loc>https://emmanuelhcastillo-blip.github.io/castle-photography-web/privacidade.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
