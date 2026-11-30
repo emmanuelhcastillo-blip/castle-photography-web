@@ -80,7 +80,7 @@
     if (lensRequested || event.pointerType !== 'mouse' || !lensMedia.matches || navigator.connection?.saveData) return;
     lensRequested = true;
     const pointer = { clientX: event.clientX, clientY: event.clientY };
-    import('./lens.js?v=20261129').then(({ attachLens }) => attachLens(print, lensMedia, pointer)).catch(() => {});
+    import('./lens.js?v=20261130').then(({ attachLens }) => attachLens(print, lensMedia, pointer)).catch(() => {});
   }, { passive: true });
 
   const form = document.getElementById('form-reserva');
@@ -124,8 +124,56 @@
   });
   form.hidden = false;
 
+  /* the edit print follows the service being read; 'Arte digital' alternates its two pieces */
+  const prints = [...document.querySelectorAll('.edit__print img')];
+  let printTimer = 0;
+  function showPrint(spec) {
+    clearInterval(printTimer);
+    const list = spec.split(',').map(Number);
+    const set = n => prints.forEach((image, i) => image.classList.toggle('is-on', i === n));
+    let k = 0;
+    set(list[0]);
+    if (list.length > 1 && !motion.matches) printTimer = setInterval(() => set(list[++k % list.length]), 1800);
+  }
+  const rows = [...document.querySelectorAll('.edit-list li[data-show]')];
+  for (const row of rows) row.addEventListener('pointerenter', () => showPrint(row.dataset.show));
+  if ('IntersectionObserver' in window) {
+    const readRow = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) showPrint(entry.target.dataset.show);
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    rows.forEach(row => readRow.observe(row));
+
+    /* covers fan in once they reach the screen */
+    const covers = document.querySelector('.covers');
+    covers.classList.add('is-off');
+    new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      covers.classList.remove('is-off');
+      observer.disconnect();
+    }, { rootMargin: '0px 0px -20% 0px' }).observe(covers.querySelector('.covers__stage'));
+  }
+
+  /* the golden-hour band opens from a letterbox as it is scrolled through */
+  const band = document.querySelector('.band');
+  const bandFrame = band.querySelector('.band__frame');
+  const bandMedia = matchMedia('(min-width: 981px) and (prefers-reduced-motion: no-preference)');
+  let bandTick = 0;
+  function paintBand() {
+    bandTick = 0;
+    if (!bandMedia.matches) { bandFrame.style.cssText = ''; return; }
+    const box = band.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - box.top) / (box.height)));
+    const k = Math.min(1, p * 1.5);
+    bandFrame.style.setProperty('--bi', (18 * (1 - k)).toFixed(2) + '%');
+    bandFrame.style.setProperty('--bx', (14 * (1 - k)).toFixed(2) + '%');
+    bandFrame.style.setProperty('--bs', (1.16 - .16 * k).toFixed(3));
+  }
+  addEventListener('scroll', () => { if (!bandTick) bandTick = requestAnimationFrame(paintBand); }, { passive: true });
+  addEventListener('resize', paintBand);
+  paintBand();
+
   const gate = document.querySelector('.roll__gate');
-  const frames = [...gate.querySelectorAll('.frame')];
+  const frames = [...document.querySelectorAll('.roll__gate .frame, .covers .frame')];
   const filters = document.querySelector('.roll__filters');
   const arrows = document.querySelector('.roll__arrows');
   const [previousArrow, nextArrow] = arrows.querySelectorAll('button');

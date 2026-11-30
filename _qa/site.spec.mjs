@@ -30,9 +30,9 @@ test('without JS the mobile menu, original photos and package links work', async
   await page.getByText('Menu', { exact: true }).click();
   await page.getByRole('navigation', { name: 'Navegação móvel' }).getByRole('link', { name: 'Portfólio' }).click();
   await expect(page).toHaveURL(/#portfolio$/);
-  await expect(page.locator('.frame').first()).toHaveAttribute('href', 'img/foto-blazer.webp');
+  await expect(page.locator('.frame').first()).toHaveAttribute('href', 'img/foto-buganvilia.webp');
   await page.locator('.frame').first().click();
-  await expect(page).toHaveURL(/\/img\/foto-blazer\.webp$/);
+  await expect(page).toHaveURL(/\/img\/foto-buganvilia\.webp$/);
   await page.goto(baseURL);
   const [request] = await Promise.all([
     page.waitForRequest(waRoute),
@@ -88,17 +88,17 @@ test('editing has a separate request without booking details', async ({ page }) 
 
 test('gallery filters, navigates at full resolution and restores focus', async ({ page }) => {
   await page.goto('./#portfolio');
-  await expect(page.locator('.frame:visible')).toHaveCount(14);
+  await expect(page.locator('.frame:visible')).toHaveCount(20);
   await page.getByRole('button', { name: 'Cenas e editoriais' }).click();
-  await expect(page.locator('.frame:visible')).toHaveCount(7);
+  await expect(page.locator('.frame:visible')).toHaveCount(11);
   const first = page.locator('.frame:visible').first();
   await first.click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-cadeira.webp');
+  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-cigarro.webp');
   await expect(dialog.getByRole('button', { name: 'Fechar foto' })).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-denim.webp');
+  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-cadeira.webp');
   await page.keyboard.press('Tab');
   expect(await page.evaluate(() => !!document.activeElement.closest('dialog'))).toBe(true);
   await page.keyboard.press('Escape');
@@ -198,15 +198,15 @@ test('nested 404s offer a working link to the project home', async ({ page }) =>
 });
 
 test('gallery shows a recovery link if the original cannot load', async ({ page }) => {
-  await page.route('**/img/foto-blazer.webp', route => route.abort());
+  await page.route('**/img/foto-buganvilia.webp', route => route.abort());
   await page.goto('./#portfolio');
   await page.locator('.frame').first().click();
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText('Não foi possível carregar a foto.')).toBeVisible();
-  await expect(dialog.getByRole('link', { name: 'Abrir foto original' })).toHaveAttribute('href', 'img/foto-blazer.webp');
+  await expect(dialog.getByRole('link', { name: 'Abrir foto original' })).toHaveAttribute('href', 'img/foto-buganvilia.webp');
   await dialog.getByRole('button', { name: 'Próxima foto' }).click();
   await expect(dialog.getByText('Não foi possível carregar a foto.')).toBeHidden();
-  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-ruiva.webp');
+  await expect(dialog.locator('img')).toHaveAttribute('src', 'img/foto-cigarro.webp');
 });
 
 test('WebGL is optional and recovers from context loss', async ({ page, browserName }) => {
@@ -267,7 +267,7 @@ test('mobile gallery responds to a horizontal touch gesture', async ({ browser, 
     await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
   }
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect(image).toHaveAttribute('src', 'img/foto-ruiva.webp');
+  await expect(image).toHaveAttribute('src', 'img/foto-cigarro.webp');
   await page.close();
 });
 
