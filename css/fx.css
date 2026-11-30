@@ -275,3 +275,50 @@
 
 /* legible gold on paper */
 :root:not([data-theme="dark"]) { --gold: #7a5516; }
+
+/* ---------- collaborations: paid promotion for businesses */
+.colab .head { margin-bottom: clamp(40px, 5vw, 70px); }
+.ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ico .dot { fill: currentColor; stroke: none; }
+.colab__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 30px; align-items: stretch; }
+.igcard { grid-column: 1 / 5; position: relative; display: grid; gap: 18px; align-content: start; padding: 36px 32px; background: #0b0a08; color: #ede7dc; overflow: clip; isolation: isolate; }
+.igcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 50% at 30% 0%, rgba(196, 42, 31, .4), transparent 70%), radial-gradient(50% 40% at 100% 100%, rgba(217, 169, 94, .18), transparent 70%); }
+.igcard__ring { position: relative; width: 112px; aspect-ratio: 1; border-radius: 50%; padding: 4px; }
+.igcard__ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #f9ce34, #ee2a7b, #6228d7, #ee2a7b, #f9ce34); }
+@media (prefers-reduced-motion: no-preference) { .igcard__ring::before { animation: ring 6s linear infinite; } }
+@keyframes ring { to { transform: rotate(1turn); } }
+.igcard__av { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #1a1612; border: 3px solid #0b0a08; }
+.igcard__av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.5); transform-origin: 50% 10%; }
+.igcard__h { margin: 0; display: flex; align-items: center; gap: 10px; font: 400 15px/1 var(--display); letter-spacing: .14em; }
+.igcard__h .ico { width: 22px; height: 22px; }
+.igcard__n { margin: 0; display: grid; gap: 4px; }
+.igcard__n b { font: 300 clamp(64px, 6vw, 96px)/.85 var(--display); }
+.igcard__n span { font: 400 12px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: #a69b8b; }
+.igcard__f { list-style: none; margin: 6px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(237,231,220,.16); display: grid; gap: 8px; font-size: 15px; color: #cfc4b5; }
+.igcard__f li::before { content: "✦"; color: #ff7a63; margin-right: 10px; font-size: 11px; }
+.igcard .ulink { justify-self: start; color: #ede7dc; border-color: rgba(237,231,220,.3); }
+
+.tiers { grid-column: 5 / 13; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: none; }
+.tier { position: relative; display: grid; gap: 14px; align-content: start; padding: 30px 26px 28px; background: var(--bg-2); border: 1px solid var(--line); transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s; }
+.tier:nth-child(2) { margin-top: 36px; } .tier:nth-child(3) { margin-top: 72px; }
+.tier__ico { width: 54px; height: 54px; color: var(--accent); stroke-width: 1.3; }
+.tier__no { position: absolute; top: 26px; right: 24px; font: 400 12px/1 var(--display); letter-spacing: .24em; color: var(--muted); }
+.tier h3 { margin: 6px 0 0; font: 400 clamp(22px, 1.9vw, 28px)/1.05 var(--display); text-transform: uppercase; }
+.tier p { margin: 0; font-size: 15px; color: var(--muted); }
+.tier ul { list-style: none; margin: 6px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); display: grid; gap: 6px; font-size: 14px; }
+.tier ul li::before { content: "—"; color: var(--accent); margin-right: 10px; }
+@media (hover: hover) and (pointer: fine) { .tier:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 40px 70px -40px rgba(0,0,0,.45); } }
+@media (prefers-reduced-motion: no-preference) {
+  .tier__ico path { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.6s var(--ease); }
+  .tier.is-in .tier__ico path, .js:not(.js-motion) .tier__ico path { stroke-dashoffset: 0; }
+}
+.colab__cta { margin-top: clamp(50px, 6vw, 90px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-top: 32px; border-top: 1px solid var(--line); }
+.colab__cta p { margin: 0; font: 400 clamp(22px, 2.2vw, 34px)/1.15 var(--display); text-transform: uppercase; max-width: 26ch; }
+.colab__btn { gap: 12px; font-size: 17px; padding: 0 34px; height: 64px; }
+.colab__btn .ico { width: 22px; height: 22px; }
+@media (max-width: 980px) {
+  .colab__grid { grid-template-columns: 1fr; } .igcard, .tiers { grid-column: 1; }
+  .tiers { grid-template-columns: 1fr; } .tier:nth-child(n) { margin-top: 0; }
+  .colab__btn { width: 100%; justify-content: center; }
+}
+.igcard__n { gap: 12px; }
