@@ -403,3 +403,27 @@
 .langs { justify-self: start; }
 .pg__q { display: none; margin: 0; font: italic 400 calc(var(--pw) * .085)/1.15 var(--serif); color: #2a241e; }
 @media (max-width: 980px) { .pg--r { display: grid; align-content: center; } .pg__q { display: block; } .pg__title { font-size: calc(var(--pw) * .09); } }
+
+/* ---------- language switcher, top right */
+html.i18n-wait body { visibility: hidden; }
+.langpick { position: relative; }
+.langpick summary { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; cursor: pointer; list-style: none; font: 400 13px/1 var(--display); letter-spacing: .16em; }
+.langpick summary::-webkit-details-marker { display: none; }
+.langpick summary::after { content: ""; width: 5px; height: 5px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate .3s; }
+.langpick[open] summary::after { rotate: -135deg; translate: 0 2px; }
+.langpick ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 5; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 18px 40px -12px rgba(0,0,0,.45); }
+.langpick a { display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 12px; text-decoration: none; font: 400 15px/1 var(--text); }
+.langpick a b { font: 400 12px/1 var(--display); letter-spacing: .2em; color: var(--muted); width: 22px; }
+.langpick a[aria-current="true"] { background: var(--bg-2); }
+.langpick a[aria-current="true"] b { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .langpick a:hover { background: var(--bg-2); } }
+@media (max-width: 980px) { .langpick summary { padding: 0 6px; } }
+@media (max-width: 360px) { .langpick summary svg { display: none; } }
+@media (max-width: 560px) {
+  .langpick summary { padding: 0 4px; gap: 4px; letter-spacing: .1em; }
+  .langpick summary svg { display: none; }
+  .nav__mobile summary { padding: 0 2px 0 6px; }
+  .nav__contact { width: 38px; }
+}
+@media (min-width: 361px) and (max-width: 420px) { .logo__word { font-size: 15px; letter-spacing: .1em; } }
+@media (max-width: 420px) { .nav__mobile summary { letter-spacing: .1em; } }

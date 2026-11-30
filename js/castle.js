@@ -15,8 +15,9 @@
   function paintToggles() {
     const dark = root.dataset.theme === 'dark';
     toggles.forEach(b => {
-      b.querySelector('.tt__label').textContent = dark ? 'Papel' : 'Câmara escura';
-      b.setAttribute('aria-label', dark ? 'Papel: mudar para o modo claro' : 'Câmara escura: mudar para o modo escuro');
+      const I = window.CASTLE_I18N ? CASTLE_I18N.t : k => ({ _light: 'Papel', _dark: 'Câmara escura', _toLight: 'Papel: mudar para o modo claro', _toDark: 'Câmara escura: mudar para o modo escuro' })[k];
+      b.querySelector('.tt__label').textContent = dark ? I('_light') : I('_dark');
+      b.setAttribute('aria-label', dark ? I('_toLight') : I('_toDark'));
     });
     if (meta) meta.content = dark ? '#0e0d0b' : '#ede7dc';
   }
@@ -40,8 +41,9 @@
     const nome = document.getElementById('f-nome'), err = document.getElementById('f-nome-err');
     if (!v('f-nome')) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
     nome.removeAttribute('aria-invalid'); err.hidden = true;
-    document.getElementById('f-text').value = 'Olá! Sou ' + v('f-nome') + '. Quero reservar: ' + v('f-pacote') +
-      '. Local: ' + v('f-local') + '. Horário: ' + v('f-hora').toLowerCase() + '. Pode me passar os dias disponíveis?';
+    const sel = id => { const el = document.getElementById(id); return el.options ? el.options[el.selectedIndex].text.trim() : el.value.trim(); };
+    const tpl = (window.CASTLE_I18N && CASTLE_I18N.t('_form')) || 'Olá! Sou {nome}. Quero reservar: {pacote}. Local: {local}. Horário: {hora}. Pode me passar os dias disponíveis?';
+    document.getElementById('f-text').value = tpl.replace('{nome}', v('f-nome')).replace('{pacote}', sel('f-pacote')).replace('{local}', sel('f-local')).replace('{hora}', sel('f-hora').toLowerCase());
   });
 
   /* ---------- lightbox: the frame grows into the screen */
@@ -285,7 +287,7 @@
   if (igc) ScrollTrigger.create({ trigger: igc, start: 'top 80%', once: true, onEnter: () => {
     igc.classList.add('is-in');
     const b = igc.querySelector('[data-count]'), n = { v: 0 }, end = +b.dataset.count;
-    gsap.to(n, { v: end, duration: 2.2, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(n.v).toLocaleString('pt-BR'); } });
+    gsap.to(n, { v: end, duration: 2.2, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(n.v).toLocaleString((window.CASTLE_I18N && CASTLE_I18N.locale) || 'pt-BR'); } });
   } });
   gsap.utils.toArray('.tier').forEach(t => ScrollTrigger.create({ trigger: t, start: 'top 85%', once: true, onEnter: () => t.classList.add('is-in') }));
 
