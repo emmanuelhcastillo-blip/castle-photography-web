@@ -76,6 +76,16 @@
       "sameAs": ["https://www.instagram.com/castleeee_ed/"]
     },
     {
+      "@type": "Book",
+      "@id": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/#livro",
+      "name": "A la sombra de una tiñosa: Una anatomía del control",
+      "author": { "@id": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/#emmanuel" },
+      "inLanguage": "es",
+      "image": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/img/livro-capa.webp",
+      "url": "https://www.amazon.com/dp/B0H3QLRSGD",
+      "description": "Ensaio sobre os mecanismos de controle e propaganda em Cuba, de Asch, Le Bon e Bernays aos algoritmos de hoje, escrito de dentro da ilha."
+    },
+    {
       "@type": "WebSite",
       "@id": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/#site",
       "url": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/",
@@ -99,16 +109,17 @@
 <link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/foto-hero-1200.webp" imagesrcset="img/foto-hero-480.webp 480w, img/foto-hero-680.webp 680w, img/foto-hero-768.webp 768w, img/foto-hero-1200.webp 1200w, img/foto-hero.webp 1800w" imagesizes="(max-width: 980px) 92vw, 62vh">
-<link rel="stylesheet" href="css/castle.css?v=20261130j">
-<link rel="stylesheet" href="css/fx.css?v=20261130j">
-<script defer src="js/vendor/gsap.min.js?v=20261130j"></script>
-<script defer src="js/vendor/ScrollTrigger.min.js?v=20261130j"></script>
-<script defer src="js/vendor/lenis.min.js?v=20261130j"></script>
-<script defer src="js/lens.js?v=20261130j"></script>
-<script defer src="js/mark.js?v=20261130j"></script>
-<script defer src="js/castle.js?v=20261130j"></script>
-<script defer src="js/fx.js?v=20261130j"></script>
-<script defer src="js/reel.js?v=20261130j"></script>
+<link rel="stylesheet" href="css/castle.css?v=20261130l">
+<link rel="stylesheet" href="css/fx.css?v=20261130l">
+<script defer src="js/vendor/gsap.min.js?v=20261130l"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js?v=20261130l"></script>
+<script defer src="js/vendor/lenis.min.js?v=20261130l"></script>
+<script defer src="js/lens.js?v=20261130l"></script>
+<script defer src="js/mark.js?v=20261130l"></script>
+<script defer src="js/castle.js?v=20261130l"></script>
+<script defer src="js/fx.js?v=20261130l"></script>
+<script defer src="js/book.js?v=20261130l"></script>
+<script defer src="js/reel.js?v=20261130l"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -394,7 +405,7 @@
     </div>
     <div class="colab__grid">
       <aside class="igcard" data-fade>
-        <div class="igcard__ring"><span class="igcard__av"><img src="img/emmanuel.webp" alt="" width="889" height="1037" loading="lazy"></span></div>
+        <div class="igcard__ring"><span class="igcard__av"><img src="img/emmanuel-ig.webp" alt="" width="420" height="420" loading="lazy"></span></div>
         <p class="igcard__h"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" class="dot"/></svg>@castleeee_ed<svg class="igcard__ok" viewBox="0 0 24 24" role="img" aria-label="Conta verificada"><path d="M12 1.6l2.4 1.8 3-.2.9 2.8 2.5 1.7-.9 2.9.9 2.8-2.5 1.7-.9 2.9-3-.2L12 22.4l-2.4-1.8-3 .2-.9-2.9-2.5-1.7.9-2.8-.9-2.9L5.7 6l.9-2.8 3 .2z"/><path d="M8 12.2l2.6 2.6L16.2 9" class="tick"/></svg></p>
         <p class="igcard__role">Criador digital · fotógrafo, artista visual e host de podcast</p>
         <p class="igcard__n"><b data-count="23624">23.624</b><span>seguidores no Instagram</span></p>
@@ -455,16 +466,51 @@
         <p class="lead" id="sobre-h" data-fade>Sou Emmanuel H. Castillo, cubano de Matanzas, e moro em Boa Vista. Sempre quis dirigir filmes; hoje coloco esse olhar de cinema em cada retrato, com calma, conversa e muito cuidado com a luz.</p>
         <div class="about__links" data-fade>
           <a class="ulink" href="https://www.instagram.com/castleeee_ed/">Mais de 23 mil seguidores</a>
-          <a class="ulink" href="https://www.amazon.com/dp/B0H3QLRSGD">Meu livro na Amazon</a>
+          <a class="ulink" href="#livro">Meu livro</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec livro" id="livro" aria-labelledby="livro-h" lang="pt-BR">
+    <div class="livro__head">
+      <span class="slate" data-fade>Cena 09 — <span data-i18n="kicker">O livro</span></span>
+      <h2 class="d" id="livro-h" data-fade><span data-i18n="h1">Escrevi o que a</span> <span class="soft" data-i18n="h2">câmera viu</span></h2>
+      <div class="langs" role="group" aria-label="Idioma do livro / Idioma del libro / Book language" data-fade>
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="bookstage">
+      <div class="tome" aria-hidden="true">
+        <div class="tome__base">
+          <div class="pg pg--r">
+            <p class="pg__txt" data-i18n="p2"></p>
+            <p class="pg__q" data-i18n="q"></p>
+            <p class="pg__no">2</p>
+          </div>
+        </div>
+        <div class="leaf leaf--3"><div class="face face--f pg"></div><div class="face face--b pg pg--l"><p class="pg__title">A la sombra de una tiñosa</p><p class="pg__sub" data-i18n="sub">Uma anatomia do controle</p><p class="pg__txt" data-i18n="p1"></p><p class="pg__no">1</p></div></div>
+        <div class="leaf leaf--2"><div class="face face--f pg"></div><div class="face face--b pg pg--l"></div></div>
+        <div class="leaf leaf--1"><div class="face face--f pg"></div><div class="face face--b pg pg--l pg--end"><p class="pg__title">A la sombra de una tiñosa</p><p class="pg__by">Emmanuel H. Castillo</p></div></div>
+        <div class="leaf leaf--cover"><div class="face face--f cover3d"><img src="img/livro-capa-520.webp" alt="" width="520" height="780" loading="lazy"></div><div class="face face--b pg--endpaper"><span class="endmark"></span></div></div>
+        <span class="tome__spine"></span>
+      </div>
+      <div class="tome__copy">
+        <p class="tome__title">A la sombra de una tiñosa</p>
+        <p class="tome__sub" data-i18n="sub">Uma anatomia do controle</p>
+        <div class="tome__text"><p data-i18n="p1"></p><p data-i18n="p2"></p></div>
+      </div>
+    </div>
+    <div class="livro__cta" data-fade>
+      <p class="livro__meta"><span>Emmanuel H. Castillo</span><span data-i18n="meta">Livro em espanhol</span></p>
+      <a class="btn btn--red" href="https://www.amazon.com/dp/B0H3QLRSGD" data-magnetic><span data-i18n="buy">Comprar na Amazon</span> <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <section class="sec" id="duvidas" aria-labelledby="duvidas-h">
     <div class="faq-grid">
       <div class="head">
-        <span class="slate" data-fade>Cena 09 — Dúvidas</span>
+        <span class="slate" data-fade>Cena 10 — Dúvidas</span>
         <h2 class="d" id="duvidas-h" data-split>Antes de <span class="soft">reservar</span></h2>
         <p class="small" data-fade>Não achou a sua pergunta? Chama no WhatsApp que eu respondo.</p>
       </div>
