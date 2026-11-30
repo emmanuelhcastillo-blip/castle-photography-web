@@ -456,3 +456,15 @@ html.i18n-wait body { visibility: hidden; }
   .langpick summary svg { display: none; }
   .nav .btn--red { padding: 0 16px; }
 }
+
+/* ---------- golden hour: the whole photograph, never cropped */
+.band__frame img { object-fit: contain; object-position: 50% 50%; transform: none !important; background: #0b0a08; }
+@media (max-width: 980px), (prefers-reduced-motion: reduce) {
+  .band { padding: 0 0 28px; }
+  .band__frame { height: auto; aspect-ratio: 1800 / 1199; }
+  .band__frame img { object-fit: cover; }
+  .band__line { position: static; padding: 18px var(--gut) 0; text-shadow: none; }
+}
+.foot__legal { align-items: flex-end; }
+.foot__copy { margin: 0; max-width: 62ch; line-height: 1.6; }
+.foot__links { display: flex; gap: 22px; }

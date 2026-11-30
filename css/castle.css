@@ -399,3 +399,13 @@ h2.d { font-size: clamp(52px, 8.6vw, 148px); }
 @media (max-width: 560px) { .nav .tt { display: none; } }
 @media (max-width: 360px) { .logo__word { font-size: 13px; letter-spacing: .06em; } .logo { gap: 8px; } .logo__mark { width: 24px; height: 30px; } .nav { gap: 8px; } }
 .foot__lede { margin: 0; max-width: 34ch; }
+
+/* ---------- legal pages: privacy and terms */
+.legal { max-width: 760px; margin: 0 auto; padding: 150px var(--gut) 120px; }
+.legal .d { font-size: clamp(56px, 9vw, 120px); margin: 20px 0 28px; }
+.legal h2 { margin: 52px 0 12px; font: 400 clamp(20px, 2vw, 26px)/1.15 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.legal p { margin: 0 0 14px; color: var(--muted); max-width: 64ch; }
+.legal p:first-child { margin-bottom: 0; }
+.legal a:not(.ulink) { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.legal > p:last-child { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+body:has(.legal) .nav { color: var(--ink); background: color-mix(in oklab, var(--bg) 85%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }

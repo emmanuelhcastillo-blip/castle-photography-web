@@ -297,7 +297,7 @@
   /* ---------- the wide band opens from a letterbox to the whole screen */
   mm.add('(min-width: 981px)', () => {
     const fr = document.querySelector('.band__frame'), st = { i: 18, x: 14, s: 1.18 };
-    const t = gsap.to(st, { i: 0, x: 0, s: 1, ease: 'none', onUpdate: () => { fr.style.setProperty('--bi', st.i + '%'); fr.style.setProperty('--bx', st.x + '%'); fr.style.setProperty('--bs', st.s); },
+    const t = gsap.to(st, { i: 0, x: 0, s: 1, ease: 'none', onUpdate: () => { fr.style.setProperty('--bi', st.i + '%'); fr.style.setProperty('--bx', st.x + '%');  },
       scrollTrigger: { trigger: '.band', start: 'top 70%', end: 'bottom bottom', scrub: true } });
     return () => t.scrollTrigger && t.scrollTrigger.kill();
   });
