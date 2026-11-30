@@ -154,7 +154,69 @@
 
 /* ---------- audit fixes */
 .steps { margin-top: clamp(70px, 7vw, 130px); }
-.about__name { font-size: clamp(80px, 10.2vw, 176px); }
-.about__iris .blade { fill: none; stroke: var(--accent); stroke-width: .5; opacity: .55; }
-.about__iris .ring { stroke-width: .5; opacity: .5; }
-@media (max-width: 980px) { .about__name { font-size: 17.5vw; } }
+
+/* ---------- accent type: Instrument Serif italic beside the Oswald of the logo */
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-display: swap; font-weight: 400; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-display: swap; font-weight: 400; src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+:root { --serif: "Instrument Serif", "Times New Roman", Georgia, serif; }
+.d .soft, .hero__ui h1 em, .about__text blockquote span, .statement em, .reelad__h span, .faq-grid .head .soft {
+  font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.01em; }
+.d .soft { color: var(--accent); font-size: 1.08em; }
+.hero__ui h1 em { font-size: 1.12em; line-height: .95; }
+.statement em { font-size: 1.12em; }
+.about__text blockquote span { font-size: 1.1em; }
+.reelad__h span { color: #ff8a6b; -webkit-text-stroke: 0; font-size: 1.04em; }
+
+/* ---------- the roll: every photo printed on a strip of 35 mm negative */
+.frame { box-sizing: content-box; padding: 34px 7px; border-radius: 3px;
+  --perf: repeating-linear-gradient(90deg, transparent 0 6px, var(--bg) 6px 16px, transparent 16px 22px);
+  background: var(--perf) 0 9px / 100% 10px no-repeat, var(--perf) 0 calc(100% - 9px) / 100% 10px no-repeat, linear-gradient(180deg, #1a130e, #0d0a08 30%, #0d0a08 70%, #1a130e);
+  box-shadow: 0 40px 70px -40px rgba(0,0,0,.75); }
+.frame img { transform: none !important; border-radius: 1px; }
+.frame::before { content: "CASTLE 400  \25B8  " attr(data-no) "A"; position: absolute; z-index: 2; left: 10px; top: 21px; font: 400 9px/1 var(--display); letter-spacing: .32em; color: #e7a94f; opacity: .9; white-space: nowrap; }
+.frame__no { left: auto !important; right: 10px; bottom: 21px !important; font-size: 9px !important; letter-spacing: .32em !important; text-shadow: none !important; }
+.frame__no::before { content: "\25C2  35 MM  \00B7  "; color: #e7a94f; opacity: .7; }
+.frame::after { inset: 34px 7px !important; }
+.roll__track { gap: 0 !important; }
+.frame + .frame { margin-left: -1px; }
+@media (max-width: 980px), (prefers-reduced-motion: reduce) { .frame { height: 56svh; } .roll__track { gap: 12px !important; } }
+
+/* ---------- the steps: fine-art prints taped to the wall */
+.step__img { border: 12px solid #f3ede3; border-bottom-width: 48px; background: #f3ede3; box-shadow: 0 36px 60px -30px rgba(0,0,0,.6), 0 2px 4px rgba(0,0,0,.08); }
+.step:nth-child(1) .step__img { rotate: -1.6deg; } .step:nth-child(2) .step__img { rotate: 1.3deg; } .step:nth-child(3) .step__img { rotate: -.9deg; }
+.step::after { content: ""; position: absolute; z-index: 3; left: 50%; top: -14px; width: 118px; height: 32px; translate: -50% 0; rotate: -4deg; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.05), transparent 20%, transparent 80%, rgba(0,0,0,.05)), rgba(231, 219, 190, .78); box-shadow: 0 2px 6px rgba(0,0,0,.14); }
+.step:nth-child(2)::after { rotate: 5deg; } .step:nth-child(3)::after { rotate: -2deg; left: 40%; }
+.step__n { z-index: 4; }
+
+/* ---------- the darkroom print and the edit print: paper borders and a gallery frame */
+.tray { border: 12px solid #efe6d8; border-bottom-width: 40px; }
+.tray::before { content: "N.º 02 · Revelado na câmara escura"; position: absolute; z-index: 3; left: 0; right: 0; bottom: -29px; text-align: center; font: italic 400 15px/1 var(--serif); color: #5a4b3e; }
+.tray { overflow: visible; } .tray img { display: block; }
+.edit__print { border: 16px solid #14110e; background: #efe8dc; box-shadow: 0 50px 90px -40px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 1px var(--line); }
+.edit__print img { inset: 18px !important; width: calc(100% - 36px) !important; height: calc(100% - 36px) !important; }
+.edit__print::after { content: ""; position: absolute; z-index: 2; inset: 17px; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.7); }
+
+/* ---------- the hero: the lake as a real print with its own margin */
+.hero__print { box-sizing: content-box; border: 12px solid #efe8dc; border-bottom-width: 46px; background: #efe8dc; }
+.hero__edge { bottom: -33px !important; left: 4px !important; right: 4px !important; color: #4a3f35 !important; }
+.hero__edge span:first-child { font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 16px; }
+
+/* ---------- the live mark: the logo as a lens */
+.mark { width: 100%; height: 100%; display: block; overflow: visible; }
+.mk-flare { mix-blend-mode: screen; }
+.loader__iris { --w: min(30vmin, 230px); width: var(--w) !important; aspect-ratio: 200 / 250 !important; translate: none !important; left: calc(50% - var(--w) * .59) !important; top: calc(50% - var(--w) * .75) !important; transform-origin: 59% 60%; color: #ede7dc; --mk-blade: #0b0a08; --mk-blade-hi: #26201b; --mk-line: #ede7dc; }
+
+.about__mark { position: absolute; z-index: 1; right: -1%; top: 3%; width: 62%; aspect-ratio: 200 / 250; color: var(--accent);
+  --mk-blade: #15120e; --mk-blade-hi: #3b322a; --mk-line: #ede7dc; cursor: pointer; }
+.about__name { z-index: 2 !important; top: 1% !important; display: grid; justify-items: start; color: var(--ink) !important; -webkit-text-stroke: 0 !important;
+  font-size: clamp(80px, 9.4vw, 164px) !important; }
+.about__name em { font: italic 400 .36em/1 var(--serif); text-transform: none; color: var(--accent); margin: .06em 0 0 .1em; }
+.about__me { z-index: 3 !important; width: 62% !important; left: 0 !important; filter: none !important; }
+@media (max-width: 980px) { .about__mark { width: 66%; right: -4%; top: 10%; } .about__name { font-size: 17vw !important; top: 0 !important; } .about__me { width: 74% !important; } }
+
+/* ---------- the footer signs off with the mark */
+.foot { position: relative; }
+.foot__mark { position: absolute; z-index: 0; right: var(--gut); top: 28px; width: clamp(90px, 13vw, 210px); aspect-ratio: 200 / 250; color: var(--accent); --mk-blade: #15120e; --mk-blade-hi: #3b322a; --mk-line: #ede7dc; pointer-events: none; }
+.foot__word, .foot__grid, .foot__legal { position: relative; z-index: 1; }
+@media (max-width: 600px) { .foot__mark { width: 64px; top: 18px; } }

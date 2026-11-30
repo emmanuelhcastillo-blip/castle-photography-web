@@ -100,15 +100,16 @@
 <link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/foto-hero-1200.webp" imagesrcset="img/foto-hero-1200.webp 1200w, img/foto-hero.webp 1800w" imagesizes="(max-width: 980px) 92vw, 62vh">
-<link rel="stylesheet" href="css/castle.css?v=20261130d">
-<link rel="stylesheet" href="css/fx.css?v=20261130d">
-<script defer src="js/vendor/gsap.min.js?v=20261130d"></script>
-<script defer src="js/vendor/ScrollTrigger.min.js?v=20261130d"></script>
-<script defer src="js/vendor/lenis.min.js?v=20261130d"></script>
-<script defer src="js/lens.js?v=20261130d"></script>
-<script defer src="js/castle.js?v=20261130d"></script>
-<script defer src="js/fx.js?v=20261130d"></script>
-<script defer src="js/reel.js?v=20261130d"></script>
+<link rel="stylesheet" href="css/castle.css?v=20261130e">
+<link rel="stylesheet" href="css/fx.css?v=20261130e">
+<script defer src="js/vendor/gsap.min.js?v=20261130e"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js?v=20261130e"></script>
+<script defer src="js/vendor/lenis.min.js?v=20261130e"></script>
+<script defer src="js/lens.js?v=20261130e"></script>
+<script defer src="js/mark.js?v=20261130e"></script>
+<script defer src="js/castle.js?v=20261130e"></script>
+<script defer src="js/fx.js?v=20261130e"></script>
+<script defer src="js/reel.js?v=20261130e"></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -117,7 +118,7 @@
 
 <div class="loader" aria-hidden="true">
   <div class="loader__veil"></div>
-  <div class="loader__iris"><svg viewBox="-100 -100 200 200" id="iris"><circle class="ring" r="96"/></svg></div>
+  <div class="loader__iris"></div>
   <div class="loader__count">000</div>
   <div class="loader__meta"><span>Castle Photography</span><span>Boa Vista, Roraima</span></div>
 </div>
@@ -387,8 +388,8 @@
   <section class="sec" id="sobre" aria-labelledby="sobre-h">
     <div class="about">
       <div class="about__stage">
-        <p class="about__name" aria-hidden="true">Emmanuel</p>
-        <svg class="about__iris" viewBox="-100 -100 200 200" aria-hidden="true"><circle r="98" class="ring"/><g class="blades"></g></svg>
+        <div class="about__mark" data-mark data-cursor="Clique"></div>
+        <p class="about__name" aria-hidden="true"><span>Emmanuel</span><em>H. Castillo</em></p>
         <img class="about__me" src="img/emmanuel.webp" alt="Emmanuel H. Castillo apontando a câmera para quem olha" width="889" height="1037" loading="lazy" data-cursor="Olá">
       </div>
       <div class="about__text">
@@ -455,6 +456,7 @@
 </main>
 
 <footer class="foot">
+  <div class="foot__mark" data-mark-foot aria-hidden="true"></div>
   <p class="foot__word" aria-hidden="true"><span>Castle</span><span>Photography</span></p>
   <div class="foot__grid">
     <div><h3>Castle Photography</h3><p class="small foot__lede">Retratos com estética de cinema em Boa Vista, Roraima. Sessões no Parque Anauá, na Orla e no Centro.</p></div>

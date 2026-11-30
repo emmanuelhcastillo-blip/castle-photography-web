@@ -147,29 +147,23 @@
 
   if (intro) {
     try { sessionStorage.setItem('castle-intro', '1'); } catch (e) {}
-    const svg = document.getElementById('iris'), NS = 'http://www.w3.org/2000/svg';
-    const blades = [];
-    for (let i = 0; i < 6; i++) {
-      const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `rotate(${i * 60})`);
-      const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'blade');
-      p.setAttribute('d', 'M -6 -4 L 104 -72 A 126 126 0 0 1 112 52 Z'); g.appendChild(p); svg.appendChild(g); blades.push(p);
-    }
+    const mk = window.CastleMark && CastleMark.create(document.querySelector('.loader__iris'), { aperture: 0 });
     const count = document.querySelector('.loader__count');
     const watch = [...document.querySelectorAll('.hero img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); }));
     if (document.fonts) watch.push(document.fonts.ready);
     let done = 0; watch.forEach(p => p.then(() => done++));
     const state = { v: 0 };
-    const counter = gsap.to(state, { v: 100, duration: 1.6, ease: 'power2.inOut', paused: true, onUpdate: () => { count.textContent = String(Math.round(Math.min(state.v, 30 + 70 * done / watch.length))).padStart(3, '0'); } });
+    const counter = gsap.to(state, { v: 100, duration: 1.6, ease: 'power2.inOut', paused: true, onUpdate: () => { const v = Math.min(state.v, 30 + 70 * done / watch.length); count.textContent = String(Math.round(v)).padStart(3, '0'); mk && mk.set(v / 100 * .45); } });
     counter.play();
-    gsap.from(blades, { rotation: -40, opacity: 0, svgOrigin: '0 0', duration: 1, stagger: .05, ease: 'power3.out' });
+    gsap.from('.loader__iris', { scale: .7, opacity: 0, rotate: -12, duration: 1, ease: 'power3.out' });
     Promise.all(watch).then(() => gsap.delayedCall(Math.max(0, 1.7 - counter.time()), () => {
       count.textContent = '100';
       const r = { v: 0 };
       gsap.timeline()
-        .to(blades, { x: 70, rotation: 28, svgOrigin: '0 0', duration: 1.1, ease: 'power3.inOut' }, 0)
-        .to(blades, { scale: 2.4, opacity: 0, svgOrigin: '0 0', duration: .9, ease: 'power3.in' }, .35)
-        .to('.loader__count, .loader__meta, #iris .ring', { opacity: 0, duration: .4 }, .2)
-        .to(r, { v: Math.hypot(innerWidth, innerHeight), duration: 1.3, ease: 'expo.inOut', onUpdate: () => document.querySelector('.loader__veil').style.setProperty('--r', r.v + 'px') }, .35)
+        .add(() => { if (!mk) return; const a = { v: mk.aperture }; gsap.to(a, { v: 1, duration: .55, ease: 'expo.out', onUpdate: () => mk.set(a.v) }); }, 0)
+        .to('.loader__iris', { scale: 9, opacity: 0, duration: 1, ease: 'power3.in' }, .45)
+        .to('.loader__count, .loader__meta', { opacity: 0, duration: .4 }, .2)
+        .to(r, { v: Math.hypot(innerWidth, innerHeight), duration: 1.3, ease: 'expo.inOut', onUpdate: () => document.querySelector('.loader__veil').style.setProperty('--r', r.v + 'px') }, .55)
         .add(() => heroIn.play(), .55)
         .set('.loader', { display: 'none' });
     }));
@@ -224,12 +218,17 @@
   });
   gsap.utils.toArray('.step__n').forEach(n => gsap.fromTo(n, { yPercent: 40 }, { yPercent: -40, ease: 'none', scrollTrigger: { trigger: n.parentElement, scrub: true } }));
   gsap.fromTo('.about__me', { yPercent: 12 }, { yPercent: -3, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
-  const ab = document.querySelector('.about__iris .blades');
-  if (ab) {
-    const NS = 'http://www.w3.org/2000/svg', bl = [];
-    for (let i = 0; i < 6; i++) { const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `rotate(${i * 60})`); const pth = document.createElementNS(NS, 'path'); pth.setAttribute('class', 'blade'); pth.setAttribute('d', 'M -6 -4 L 92 -62 A 108 108 0 0 1 98 44 Z'); g.appendChild(pth); ab.appendChild(g); bl.push(pth); }
-    gsap.fromTo(bl, { x: 0, rotation: 0 }, { x: 24, rotation: 22, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.about__stage', start: 'top 80%', end: 'center 40%', scrub: true } });
-    gsap.to('.about__iris', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+  const amHost = document.querySelector('[data-mark]');
+  if (amHost && window.CastleMark) {
+    const am = CastleMark.create(amHost, { aperture: .2 }), lp = am.loop();
+    ScrollTrigger.create({ trigger: amHost, start: 'top bottom', end: 'bottom top', onToggle: st => st.isActive ? lp.play() : lp.pause() });
+    gsap.fromTo(amHost, { rotate: -10, scale: .9 }, { rotate: 4, scale: 1.04, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+    amHost.addEventListener('click', () => { lp.pause(); am.snap(() => lp.play()); });
+  }
+  const fmHost = document.querySelector('[data-mark-foot]');
+  if (fmHost && window.CastleMark) {
+    const fm = CastleMark.create(fmHost, { aperture: .1 }), fl = fm.loop();
+    ScrollTrigger.create({ trigger: fmHost, start: 'top bottom', onToggle: st => st.isActive ? fl.play() : fl.pause() });
   }
   gsap.fromTo('.about__name', { xPercent: -8 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
   gsap.fromTo('.foot__word span', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
@@ -243,7 +242,6 @@
       frames.forEach(f => {
         const r = f.getBoundingClientRect(); const d = gsap.utils.clamp(-1.4, 1.4, (r.left + r.width / 2 - cx) / innerWidth);
         gsap.set(f, { rotateY: -d * 34, z: -Math.abs(d) * 260, transformOrigin: d > 0 ? '0% 50%' : '100% 50%' });
-        gsap.set(f.querySelector('img'), { xPercent: -d * 9 });
       });
     };
     const st = gsap.to(track, { x: () => -dist(), ease: 'none',
