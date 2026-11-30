@@ -205,9 +205,9 @@
 /* ---------- the live mark: the logo as a lens */
 .mark { width: 100%; height: 100%; display: block; overflow: visible; }
 .mk-flare { mix-blend-mode: screen; }
-.loader__iris { --w: min(30vmin, 230px); width: var(--w) !important; aspect-ratio: 200 / 250 !important; translate: none !important; left: calc(50% - var(--w) * .59) !important; top: calc(50% - var(--w) * .75) !important; transform-origin: 59% 60%; color: #ede7dc; --mk-blade: #0b0a08; --mk-blade-hi: #26201b; --mk-line: #ede7dc; }
+.loader__iris { --w: min(30vmin, 230px); width: var(--w) !important; aspect-ratio: 260 / 306 !important; translate: none !important; left: calc(50% - var(--w) * .515) !important; top: calc(50% - var(--w) * .658) !important; transform-origin: 51.5% 55.9%; color: #ede7dc; --mk-blade: #0b0a08; --mk-blade-hi: #26201b; --mk-line: #ede7dc; }
 
-.about__mark { position: absolute; z-index: 1; right: -1%; top: 3%; width: 62%; aspect-ratio: 200 / 250; color: var(--accent);
+.about__mark { position: absolute; z-index: 1; right: -1%; top: 3%; width: 62%; aspect-ratio: 260 / 306; color: var(--accent);
   --mk-blade: #15120e; --mk-blade-hi: #3b322a; --mk-line: #ede7dc; cursor: pointer; }
 .about__name { z-index: 2 !important; top: 1% !important; display: grid; justify-items: start; color: var(--ink) !important; -webkit-text-stroke: 0 !important;
   font-size: clamp(80px, 9.4vw, 164px) !important; }
@@ -217,7 +217,7 @@
 
 /* ---------- the footer signs off with the mark */
 .foot { position: relative; }
-.foot__mark { position: absolute; z-index: 0; right: var(--gut); top: 28px; width: clamp(90px, 13vw, 210px); aspect-ratio: 200 / 250; color: var(--accent); --mk-blade: #15120e; --mk-blade-hi: #3b322a; --mk-line: #ede7dc; pointer-events: none; }
+.foot__mark { position: absolute; z-index: 0; right: var(--gut); top: 28px; width: clamp(90px, 13vw, 210px); aspect-ratio: 260 / 306; color: var(--accent); --mk-blade: #15120e; --mk-blade-hi: #3b322a; --mk-line: #ede7dc; pointer-events: none; }
 .foot__word, .foot__grid, .foot__legal { position: relative; z-index: 1; }
 @media (max-width: 600px) { .foot__mark { width: 64px; top: 18px; } }
 
@@ -246,3 +246,21 @@
 .burn--bot { bottom: -1px; transform: scaleY(-1); }
 @media (prefers-reduced-motion: no-preference) { .burn { animation: burn 9s linear infinite; } }
 @keyframes burn { to { -webkit-mask-position: -600px 0; mask-position: -600px 0; } }
+
+/* the mark in polished silver, lifted off the paper */
+.about__mark { top: 19%; }
+@media (max-width: 980px) { .about__mark { top: 21%; } }
+
+/* chrome tuned to the paper: deeper steel on Papel, bright silver in the darkroom */
+:root:not([data-theme="dark"]) .about__mark .mk-s0, :root:not([data-theme="dark"]) .foot__mark .mk-s0 { stop-color: #eceef0; }
+:root:not([data-theme="dark"]) .about__mark .mk-s1, :root:not([data-theme="dark"]) .foot__mark .mk-s1 { stop-color: #b3b8be; }
+:root:not([data-theme="dark"]) .about__mark .mk-s2, :root:not([data-theme="dark"]) .foot__mark .mk-s2 { stop-color: #5a5f67; }
+:root:not([data-theme="dark"]) .about__mark .mk-s3, :root:not([data-theme="dark"]) .foot__mark .mk-s3 { stop-color: #2c3036; }
+:root:not([data-theme="dark"]) .about__mark .mk-s4, :root:not([data-theme="dark"]) .foot__mark .mk-s4 { stop-color: #8d929a; }
+:root:not([data-theme="dark"]) .about__mark .mk-s5, :root:not([data-theme="dark"]) .foot__mark .mk-s5 { stop-color: #d9dcdf; }
+:root:not([data-theme="dark"]) .about__mark .mk-s6, :root:not([data-theme="dark"]) .foot__mark .mk-s6 { stop-color: #6b7078; }
+
+/* the footer name in the same metal as the mark */
+.foot__word span:first-child { background: linear-gradient(100deg, #2a2e34 0%, #8b9199 28%, #3b4047 46%, #c2c6cb 62%, #50555c 80%, #9ba1a8 100%); -webkit-background-clip: text; background-clip: text; }
+[data-theme="dark"] .foot__word span:first-child { background: linear-gradient(100deg, #f4f5f6 0%, #9ea3aa 28%, #e6e8ea 46%, #6d727a 62%, #f1f2f3 80%, #b4b8bd 100%); -webkit-background-clip: text; background-clip: text; }
+@media (max-width: 980px) { .about__mark { width: 74%; right: -2%; top: 22%; } .about__me { width: 62% !important; } }
