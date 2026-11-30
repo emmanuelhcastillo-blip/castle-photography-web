@@ -3,6 +3,7 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 980px)').matches;
+  const weak = small || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
   const R = Math.random;
 
   /* run a draw loop only while its canvas is visible and the tab is open */
@@ -21,7 +22,8 @@
 
   /* ---------- 35mm dust, hairs, scratches and gate flicker */
   document.querySelectorAll('[data-fx="dust"]').forEach(cv => {
-    const c = fit(cv, small ? .5 : .6).getContext('2d');
+    if (getComputedStyle(cv).display === 'none') return;
+    const c = fit(cv, weak ? .35 : .6).getContext('2d');
     let scratches = [];
     const frame = () => {
       const w = cv.width, h = cv.height;
@@ -43,19 +45,20 @@
       scratches.forEach(s => { s.x += (R() - .5) * 1.4; c.fillStyle = `rgba(255,248,236,${s.a})`; c.fillRect(s.x, h * .1, .6, h * .8); });
     };
     frame();
-    if (!reduce) loop(cv, frame, 18);
+    if (!reduce) loop(cv, frame, weak ? 10 : 18);
   });
 
   /* ---------- red darkroom smoke: domain-warped noise in a fragment shader */
   document.querySelectorAll('[data-fx="smoke"]').forEach(cv => {
-    fit(cv, small ? .35 : .5);
+    fit(cv, weak ? .2 : .5);
     const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true, antialias: false });
     if (!gl) { cv.remove(); return; }
     const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision mediump float;uniform vec2 r;uniform float t;
+    const fs = `#define OCT ${weak ? 3 : 5}
+    precision mediump float;uniform vec2 r;uniform float t;
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
       void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*2.2;
         vec2 q=vec2(fbm(p+vec2(0.,-t*.12)),fbm(p+vec2(5.2,1.3)-t*.08));
         float f=fbm(p+2.6*q+vec2(t*.03,-t*.18));
@@ -72,13 +75,13 @@
     const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't');
     const draw = s => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, s); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     draw(12);
-    if (!reduce) loop(cv, draw, 30);
+    if (!reduce) loop(cv, draw, weak ? 18 : 30);
   });
 
   /* ---------- golden-hour bokeh drifting up through the band */
   document.querySelectorAll('[data-fx="bokeh"]').forEach(cv => {
     const c = fit(cv, small ? .6 : .75).getContext('2d');
-    const dots = Array.from({ length: small ? 12 : 22 }, () => ({ x: R(), y: R(), r: R() * 18 + 4, v: R() * .02 + .006, a: R() * .2 + .05, ph: R() * 6, hue: 28 + R() * 18 }));
+    const dots = Array.from({ length: weak ? 10 : 22 }, () => ({ x: R(), y: R(), r: R() * 18 + 4, v: R() * .02 + .006, a: R() * .2 + .05, ph: R() * 6, hue: 28 + R() * 18 }));
     const draw = s => {
       const w = cv.width, h = cv.height;
       c.clearRect(0, 0, w, h);
