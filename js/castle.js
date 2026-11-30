@@ -230,7 +230,7 @@
     const fm = CastleMark.create(fmHost, { aperture: .1 }), fl = fm.loop();
     ScrollTrigger.create({ trigger: fmHost, start: 'top bottom', onToggle: st => st.isActive ? fl.play() : fl.pause() });
   }
-  gsap.fromTo('.about__name', { xPercent: -8 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+  gsap.fromTo('.about__name', { xPercent: 0 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
   gsap.fromTo('.foot__word span', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
 
   /* ---------- the roll: pinned, running sideways through a curved 3D gate */
@@ -245,7 +245,7 @@
       });
     };
     const st = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.roll', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; } } });
+      scrollTrigger: { trigger: '.roll', start: () => { const g = document.querySelector('.roll__gate'), r = document.querySelector('.roll'); const off = g.getBoundingClientRect().top - r.getBoundingClientRect().top - Math.max(84, (innerHeight - g.offsetHeight) / 2 + 30); return 'top+=' + Math.max(0, off) + ' top'; }, end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; } } });
     gsap.ticker.add(shape); shape();
     return () => { gsap.ticker.remove(shape); st.scrollTrigger && st.scrollTrigger.kill(); gsap.set(frames, { clearProps: 'transform' }); };
   });
