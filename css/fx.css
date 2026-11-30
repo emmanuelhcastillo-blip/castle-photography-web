@@ -468,3 +468,18 @@ html.i18n-wait body { visibility: hidden; }
 .foot__legal { align-items: flex-end; }
 .foot__copy { margin: 0; max-width: 62ch; line-height: 1.6; }
 .foot__links { display: flex; gap: 22px; }
+
+/* ---------- post-it: a website like this one */
+.postit { position: relative; z-index: 2; width: min(300px, 100%); margin: 8px 0 34px auto; padding: 30px 24px 22px; rotate: -2.5deg;
+  color: #2a2318; background: linear-gradient(176deg, #fbeea6 0%, #f6e28a 60%, #efd774 100%);
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 18px 28px -14px rgba(0,0,0,.45), inset 0 -18px 24px -18px rgba(120,90,10,.25);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 94% 100%, 0 100%); transition: rotate .5s var(--ease), translate .5s var(--ease); }
+.postit::after { content: ""; position: absolute; right: 0; bottom: 0; width: 6%; height: 8%; background: linear-gradient(135deg, #d9be55 50%, transparent 50%); }
+.postit::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply; background-image: var(--grain); background-size: 160px; }
+.postit__tape { position: absolute; left: 50%; top: -12px; width: 96px; height: 26px; translate: -50% 0; rotate: 3deg; background: rgba(236, 228, 208, .72); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.postit__h { margin: 0; font: 400 40px/1 "Mrs Saint Delafield", var(--serif); color: #1d1710; }
+.postit__t { margin: 6px 0 16px; font: 400 15px/1.4 var(--text); color: #3d3322; }
+.postit__btn { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 99px; background: #1d1710; color: #fbeea6; text-decoration: none; font: 400 12px/1 var(--display); letter-spacing: .16em; text-transform: uppercase; transition: background-color .3s, color .3s; }
+@media (hover: hover) and (pointer: fine) { .postit:hover { rotate: 0deg; translate: 0 -4px; } .postit__btn:hover { background: #25d366; color: #0b2a14; } }
+@media (max-width: 980px) { .postit { margin: 10px auto 34px; } }
+img[srcset] { background-position: center; background-size: cover; background-repeat: no-repeat; }
