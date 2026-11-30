@@ -177,15 +177,15 @@
   mm.add('(min-width: 981px)', () => {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: .8, anticipatePin: 1 } });
     tl.to('.bar', { height: '11vh', duration: 1 }, 0)
-      .to('.hero__castle', { scale: 1.18, yPercent: -8, opacity: .35, duration: 1 }, 0)
-      .to('.hero__photo', { letterSpacing: '1.8em', opacity: 0, duration: .8 }, 0)
+      .fromTo('.hero__castle', { scale: 1, yPercent: 0, opacity: 1 }, { scale: 1.18, yPercent: -8, opacity: .35, duration: 1, immediateRender: false }, 0)
+      .fromTo('.hero__photo', { letterSpacing: '1.06em', opacity: 1 }, { letterSpacing: '1.8em', opacity: 0, duration: .8, immediateRender: false }, 0)
       .to('.hero__print', { yPercent: -10, rotate: -2, duration: 1 }, 0)
-      .to('.hero__ui', { opacity: 0, y: -40, duration: .5 }, 0)
+      .fromTo('.hero__ui', { opacity: 1, y: 0 }, { opacity: 0, y: -40, duration: .5, immediateRender: false }, 0)
       .to('.scroll-cue', { opacity: 0, duration: .2 }, 0);
     return () => tl.scrollTrigger && tl.scrollTrigger.kill();
   });
   mm.add('(max-width: 980px)', () => {
-    const t = gsap.to('.hero__castle', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    const t = gsap.fromTo('.hero__castle', { yPercent: 0 }, { yPercent: 30, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     return () => t.scrollTrigger && t.scrollTrigger.kill();
   });
 

@@ -483,3 +483,13 @@ html.i18n-wait body { visibility: hidden; }
 @media (hover: hover) and (pointer: fine) { .postit:hover { rotate: 0deg; translate: 0 -4px; } .postit__btn:hover { background: #25d366; color: #0b2a14; } }
 @media (max-width: 980px) { .postit { margin: 10px auto 34px; } }
 img[srcset] { background-position: center; background-size: cover; background-repeat: no-repeat; }
+.foot .postit { margin: 40px auto 6px; }
+@media (min-width: 981px) { .foot .postit { margin: 34px 0 6px auto; } }
+
+/* ---------- Modo simples tab */
+.simple-tab { position: absolute; z-index: 4; top: 100px; right: var(--gut); display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px;
+  border: 1px solid rgba(237,231,220,.35); border-radius: 99px; color: #ede7dc; text-decoration: none; background: rgba(11,10,8,.35);
+  font: 400 11px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; transition: background-color .3s, color .3s, border-color .3s; }
+.simple-tab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+@media (hover: hover) and (pointer: fine) { .simple-tab:hover { background: #ede7dc; color: #0b0a08; border-color: #ede7dc; } }
+@media (max-width: 980px) { .simple-tab { position: relative; top: auto; right: auto; align-self: center; margin-bottom: -10px; } }
