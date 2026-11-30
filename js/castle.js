@@ -16,7 +16,7 @@
     const dark = root.dataset.theme === 'dark';
     toggles.forEach(b => {
       b.querySelector('.tt__label').textContent = dark ? 'Papel' : 'Câmara escura';
-      b.setAttribute('aria-label', dark ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
+      b.setAttribute('aria-label', dark ? 'Papel: mudar para o modo claro' : 'Câmara escura: mudar para o modo escuro');
     });
     if (meta) meta.content = dark ? '#0e0d0b' : '#ede7dc';
   }
@@ -190,14 +190,15 @@
   /* ---------- the brand reel runs with the scroll and leans on its speed */
   const row = document.querySelector('.reel__row');
   if (row) {
-    let x = 0, v = 0;
-    const half = () => row.scrollWidth / 2;
-    ScrollTrigger.create({ trigger: '.reel', start: 'top bottom', end: 'bottom top', onUpdate: s => { v = s.getVelocity() / 60; } });
-    gsap.ticker.add(() => {
+    let x = 0, v = 0, hw = row.scrollWidth / 2, live = false;
+    new ResizeObserver(() => { hw = row.scrollWidth / 2; }).observe(row);
+    const run = () => {
       x -= 0.6 + Math.abs(v) * .06; v *= .92;
-      if (-x > half()) x += half();
+      if (-x > hw) x += hw;
       gsap.set(row, { x, skewX: gsap.utils.clamp(-8, 8, -v * .04) });
-    });
+    };
+    ScrollTrigger.create({ trigger: '.reel', start: 'top bottom', end: 'bottom top', onUpdate: s => { v = s.getVelocity() / 60; },
+      onToggle: s => { if (s.isActive && !live) { gsap.ticker.add(run); live = true; } else if (!s.isActive && live) { gsap.ticker.remove(run); live = false; } } });
   }
 
   /* ---------- reveals */
@@ -230,7 +231,9 @@
     const fm = CastleMark.create(fmHost, { aperture: .1 }), fl = fm.loop();
     ScrollTrigger.create({ trigger: fmHost, start: 'top bottom', onToggle: st => st.isActive ? fl.play() : fl.pause() });
   }
-  gsap.fromTo('.about__name', { xPercent: 0 }, { xPercent: 4, ease: 'none', scrollTrigger: { trigger: '.about__stage', scrub: true } });
+  gsap.timeline({ scrollTrigger: { trigger: '.about__stage', start: 'top 70%' } })
+    .fromTo('.about__name span', { clipPath: 'inset(-20% 100% -30% -5%)' }, { clipPath: 'inset(-20% -5% -30% -5%)', duration: 2.2, ease: 'power2.inOut' })
+    .fromTo('.about__name em', { opacity: 0, letterSpacing: '.9em' }, { opacity: 1, letterSpacing: '.42em', duration: 1.2, ease: 'power3.out' }, 1.2);
   gsap.fromTo('.foot__word span', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
 
   /* ---------- the roll: pinned, running sideways through a curved 3D gate */
@@ -241,13 +244,15 @@
       const cx = innerWidth / 2;
       frames.forEach(f => {
         const r = f.getBoundingClientRect(); const d = gsap.utils.clamp(-1.4, 1.4, (r.left + r.width / 2 - cx) / innerWidth);
-        gsap.set(f, { rotateY: -d * 34, z: -Math.abs(d) * 260, transformOrigin: d > 0 ? '0% 50%' : '100% 50%' });
+        gsap.set(f, { rotateY: -d * 22, z: -Math.abs(d) * 170, transformOrigin: d > 0 ? '0% 50%' : '100% 50%' });
       });
     };
     const st = gsap.to(track, { x: () => -dist(), ease: 'none',
       scrollTrigger: { trigger: '.roll', start: () => { const g = document.querySelector('.roll__gate'), r = document.querySelector('.roll'); const off = g.getBoundingClientRect().top - r.getBoundingClientRect().top - Math.max(84, (innerHeight - g.offsetHeight) / 2 + 30); return 'top+=' + Math.max(0, off) + ' top'; }, end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: s => { bar.style.transform = `scaleX(${s.progress})`; } } });
-    gsap.ticker.add(shape); shape();
-    return () => { gsap.ticker.remove(shape); st.scrollTrigger && st.scrollTrigger.kill(); gsap.set(frames, { clearProps: 'transform' }); };
+    shape();
+    let on = false;
+    const vis = ScrollTrigger.create({ trigger: '.roll', start: 'top bottom', end: 'bottom top', onToggle: t => { if (t.isActive && !on) { gsap.ticker.add(shape); on = true; } else if (!t.isActive && on) { gsap.ticker.remove(shape); on = false; } } });
+    return () => { gsap.ticker.remove(shape); vis.kill(); st.scrollTrigger && st.scrollTrigger.kill(); gsap.set(frames, { clearProps: 'transform' }); };
   });
 
   /* ---------- the darkroom: words come up, the print develops, the safelight swells */
