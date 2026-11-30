@@ -155,18 +155,18 @@
     if (document.fonts) watch.push(document.fonts.ready);
     let done = 0; watch.forEach(p => p.then(() => done++));
     const state = { v: 0 };
-    const counter = gsap.to(state, { v: 100, duration: 1.6, ease: 'power2.inOut', paused: true, onUpdate: () => { const v = Math.min(state.v, 30 + 70 * done / watch.length); count.textContent = String(Math.round(v)).padStart(3, '0'); mk && mk.set(v / 100 * .45); } });
+    const counter = gsap.to(state, { v: 100, duration: 1.3, ease: 'power2.inOut', paused: true, onUpdate: () => { const v = Math.min(state.v, 30 + 70 * done / watch.length); count.textContent = String(Math.round(v)).padStart(3, '0'); mk && mk.set(v / 100 * .45); } });
     counter.play();
     gsap.from('.loader__iris', { scale: .7, opacity: 0, rotate: -12, duration: 1, ease: 'power3.out' });
-    Promise.all(watch).then(() => gsap.delayedCall(Math.max(0, 1.7 - counter.time()), () => {
+    Promise.race([Promise.all(watch), new Promise(r => setTimeout(r, 2600))]).then(() => gsap.delayedCall(Math.max(0, 1.4 - counter.time()), () => {
       count.textContent = '100';
       const r = { v: 0 };
       gsap.timeline()
-        .add(() => { if (!mk) return; const a = { v: mk.aperture }; gsap.to(a, { v: 1, duration: .55, ease: 'expo.out', onUpdate: () => mk.set(a.v) }); }, 0)
-        .to('.loader__iris', { scale: 9, opacity: 0, duration: 1, ease: 'power3.in' }, .45)
+        .add(() => { if (!mk) return; const a = { v: mk.aperture }; gsap.to(a, { v: 1, duration: .5, ease: 'expo.out', onUpdate: () => mk.set(a.v) }); }, 0)
+        .to('.loader__iris', { scale: 1.18, opacity: 0, duration: .5, ease: 'power2.in' }, .4)
         .to('.loader__count, .loader__meta', { opacity: 0, duration: .4 }, .2)
-        .to(r, { v: Math.hypot(innerWidth, innerHeight), duration: 1.3, ease: 'expo.inOut', onUpdate: () => document.querySelector('.loader__veil').style.setProperty('--r', r.v + 'px') }, .55)
-        .add(() => heroIn.play(), .55)
+        .to(r, { v: Math.hypot(innerWidth, innerHeight), duration: 1.1, ease: 'expo.inOut', onUpdate: () => document.querySelector('.loader__veil').style.setProperty('--r', r.v + 'px') }, .45)
+        .add(() => heroIn.play(), .5)
         .set('.loader', { display: 'none' });
     }));
   } else heroIn.play();

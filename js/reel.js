@@ -75,17 +75,17 @@
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tl.play() : tl.pause()), { threshold: .15 }).observe(phone);
 
   /* ---------- the phone turns towards you with the scroll, and leans to the pointer */
-  const pose = { ry: matchMedia('(max-width: 980px)').matches ? -10 : -16, rx: 7 };
-  const set = (ry, rx) => { phone.style.setProperty('--ry', ry + 'deg'); phone.style.setProperty('--rx', rx + 'deg'); };
+  const restY = matchMedia('(max-width: 980px)').matches ? -10 : -16;
+  gsap.set(phone, { rotationX: 7, rotationY: restY, rotationZ: 2, force3D: true });
   if (window.ScrollTrigger) {
-    gsap.fromTo(pose, { ry: -34, rx: 14 }, { ry: pose.ry, rx: pose.rx, ease: 'none', onUpdate: () => set(pose.ry, pose.rx),
+    gsap.fromTo(phone, { rotationY: -34, rotationX: 14 }, { rotationY: restY, rotationX: 7, ease: 'none',
       scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'center center', scrub: 1 } });
     gsap.from(q('.phone-wrap'), { yPercent: 14, ease: 'none', scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'center center', scrub: 1 } });
   }
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     wrap.addEventListener('pointermove', e => {
       const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      gsap.to(phone, { '--rz': (x * 3) + 'deg', duration: .8, ease: 'power3.out' });
+      gsap.to(phone, { rotationZ: 2 + x * 3, duration: .8, ease: 'power3.out' });
       gsap.to(q('.phone-wrap'), { x: x * 18, y: y * 12, duration: .8, ease: 'power3.out' });
     });
   }
