@@ -1,187 +1,85 @@
-/* Optional lens. The photograph remains in the document below the canvas. */
-const vertexSource = `
-  attribute vec2 a_position;
-  varying vec2 v_uv;
-  void main() {
-    v_uv = a_position * .5 + .5;
-    v_uv.y = 1. - v_uv.y;
-    gl_Position = vec4(a_position, 0., 1.);
-  }
-`;
-
-const fragmentSource = `
-  precision mediump float;
-  varying vec2 v_uv;
-  uniform sampler2D u_photo;
-  uniform vec2 u_pointer;
-  uniform float u_amount;
-  void main() {
-    vec2 offset = v_uv - u_pointer;
-    float influence = (1. - smoothstep(0., .43, length(offset))) * u_amount;
-    vec2 uv = clamp(v_uv - offset * influence * .018, 0., 1.);
-    gl_FragColor = texture2D(u_photo, uv);
-  }
-`;
-
-function compile(gl, type, source) {
-  const shader = gl.createShader(type);
-  if (!shader) throw new Error('Shader unavailable');
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  throw new Error('Shader compilation failed');
-}
-
-function createLens(gl) {
-  const program = gl.createProgram();
-  const buffer = gl.createBuffer();
-  const texture = gl.createTexture();
-  let vertex;
-  let fragment;
-  try {
-    if (!program || !buffer || !texture) throw new Error('Lens resources unavailable');
-    vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
-    fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Lens could not link');
-    gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, 'a_position');
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.uniform1i(gl.getUniformLocation(program, 'u_photo'), 0);
-    return { pointer: gl.getUniformLocation(program, 'u_pointer'), amount: gl.getUniformLocation(program, 'u_amount') };
-  } catch (error) {
-    gl.deleteProgram(program);
-    gl.deleteBuffer(buffer);
-    gl.deleteTexture(texture);
-    throw error;
-  } finally {
-    if (vertex) gl.deleteShader(vertex);
-    if (fragment) gl.deleteShader(fragment);
-  }
-}
-
-export function attachLens(print, media, firstPointer) {
-  const canvas = print.querySelector('canvas');
-  const image = print.querySelector('img');
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+/* Castle Photography: the hero lens. The client's photograph through a WebGL lens: live film grain, a slow
+   focus breathing, and where the pointer looks the glass bends and splits the colour like an old prime.
+   Without WebGL, on a phone, or under reduced motion, the plain photograph stays. */
+(function () {
+  const canvas = document.getElementById('lens');
+  if (!canvas) return;
+  const box = canvas.parentElement, img = box.querySelector('img'), stage = box;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine) and (min-width: 981px)').matches) return;
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false });
   if (!gl) return;
 
-  let lens;
-  let textureSource = '';
-  let frame = 0;
-  let inView = true;
-  let failed = false;
-  let hovering = false;
-  let x = .5;
-  let y = .5;
-  let targetX = x;
-  let targetY = y;
-  let amount = 0;
+  const vs = `attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; v.y = 1. - v.y; gl_Position = vec4(p, 0., 1.); }`;
+  const fs = `precision mediump float;
+  varying vec2 v; uniform sampler2D t; uniform vec2 res, ires, m, pos; uniform float time, hov;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  void main(){
+    /* cover the frame exactly like the CSS object-fit and object-position of the photograph */
+    float rc = res.x / res.y, ri = ires.x / ires.y;
+    vec2 s = rc > ri ? vec2(1., ri / rc) : vec2(rc / ri, 1.);
+    vec2 off = vec2((1. - s.x) * pos.x, (1. - s.y) * pos.y);
+    vec2 uv = v * s + off;
+    /* the lens under the pointer */
+    vec2 d = v - m; d.x *= rc;
+    float r = length(d);
+    float f = smoothstep(.42, 0., r) * hov;
+    uv -= d * f * .025 / max(rc, 1.);
+    float ca = .005 * f + .001;
+    vec2 dir = normalize(d + 1e-4);
+    float cr = texture2D(t, uv + dir * ca).r;
+    float cg = texture2D(t, uv).g;
+    float cb = texture2D(t, uv - dir * ca).b;
+    vec3 col = vec3(cr, cg, cb);
+    /* halation: a warm bloom around the highlights */
+    float lum = dot(col, vec3(.299, .587, .114));
+    col += vec3(.18, .04, .02) * smoothstep(.72, 1., lum);
+    /* grain and vignette */
+    float g = h(v * res + fract(time * 13.)) - .5;
+    col += g * .07;
+    vec2 q = v - .5; col *= 1. - dot(q, q) * .55;
+    gl_FragColor = vec4(col, 1.);
+  }`;
+  function sh(type, src) { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+  const a = sh(gl.VERTEX_SHADER, vs), b = sh(gl.FRAGMENT_SHADER, fs);
+  if (!a || !b) return;
+  const pr = gl.createProgram(); gl.attachShader(pr, a); gl.attachShader(pr, b); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+  gl.useProgram(pr);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n);
+  const uRes = U('res'), uI = U('ires'), uM = U('m'), uT = U('time'), uH = U('hov'), uP = U('pos');
 
-  function clear() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    amount = 0;
-    print.classList.remove('gl-on');
+  let ready = false, visible = true, raf = 0;
+  const mouse = { x: .5, y: .5, tx: .5, ty: .5, h: 0, th: 0 };
+  function start() {
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch (e) { return; }
+    gl.uniform2f(uI, img.naturalWidth, img.naturalHeight);
+    ready = true; size(); box.classList.add('gl-on'); loop();
   }
-
-  function eligible() {
-    return media.matches && inView && !document.hidden && !failed && !gl.isContextLost();
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = box.clientWidth, h = box.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uRes, canvas.width, canvas.height);
+    const op = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    gl.uniform2f(uP, isNaN(op[0]) ? .5 : op[0], isNaN(op[1]) ? .5 : op[1]);
   }
-
-  function schedule() {
-    if (!frame && eligible() && (hovering || amount > .002)) frame = requestAnimationFrame(draw);
+  function loop(t) {
+    raf = 0;
+    if (!ready || !visible) return;
+    mouse.x += (mouse.tx - mouse.x) * .08; mouse.y += (mouse.ty - mouse.y) * .08; mouse.h += (mouse.th - mouse.h) * .06;
+    gl.uniform2f(uM, mouse.x, mouse.y); gl.uniform1f(uH, mouse.h); gl.uniform1f(uT, (t || 0) / 1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    raf = requestAnimationFrame(loop);
   }
-
-  function draw() {
-    frame = 0;
-    if (!eligible() || !image.complete || !image.naturalWidth) return clear();
-    try {
-      lens ||= createLens(gl);
-      if (textureSource !== image.currentSrc) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-        textureSource = image.currentSrc;
-      }
-      const size = Math.min(Math.round(print.clientWidth * Math.min(devicePixelRatio, 1.5)), 1100);
-      if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
-      gl.viewport(0, 0, size, size);
-
-      x += (targetX - x) * .2;
-      y += (targetY - y) * .2;
-      const targetAmount = hovering ? 1 : 0;
-      amount += (targetAmount - amount) * .2;
-      if (!hovering && amount < .01) return clear();
-      gl.uniform2f(lens.pointer, x, y);
-      gl.uniform1f(lens.amount, amount);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (gl.getError() !== gl.NO_ERROR) throw new Error('Lens draw failed');
-      print.classList.add('gl-on');
-
-      if (Math.abs(targetX - x) > .002 || Math.abs(targetY - y) > .002 ||
-          Math.abs(targetAmount - amount) > .002) schedule();
-    } catch {
-      failed = true;
-      clear();
-    }
-  }
-
-  function aim(event) {
-    const bounds = canvas.getBoundingClientRect();
-    targetX = (event.clientX - bounds.left) / bounds.width;
-    targetY = (event.clientY - bounds.top) / bounds.height;
-    hovering = true;
-    schedule();
-  }
-
-  print.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse') aim(event);
-  }, { passive: true });
-  print.addEventListener('pointerleave', () => {
-    hovering = false;
-    schedule();
-  });
-  image.addEventListener('load', schedule);
-  media.addEventListener('change', () => {
-    if (!media.matches) clear();
-    else schedule();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clear();
-    else schedule();
-  });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (!inView) {
-        hovering = false;
-        clear();
-      }
-    }).observe(print);
-  }
-  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(print);
-
-  canvas.addEventListener('webglcontextlost', event => {
-    event.preventDefault();
-    clear();
-    lens = null;
-    textureSource = '';
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
-    failed = false;
-    schedule();
-  });
-
-  if (print.matches(':hover')) aim(firstPointer);
-}
+  stage.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width; mouse.ty = (e.clientY - r.top) / r.height; mouse.th = 1; });
+  stage.addEventListener('pointerleave', () => { mouse.th = 0; });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(box);
+  addEventListener('resize', () => ready && size());
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
+})();
