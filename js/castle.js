@@ -280,6 +280,9 @@
     li.addEventListener('pointerenter', () => showPrint(li.dataset.show));
   });
 
+  /* ---------- collaboration tiers draw their icons as they arrive */
+  gsap.utils.toArray('.tier').forEach(t => ScrollTrigger.create({ trigger: t, start: 'top 85%', once: true, onEnter: () => t.classList.add('is-in') }));
+
   /* ---------- covers fan open as they arrive */
   gsap.from('.cover', { y: 120, rotate: (i) => [-14, 0, 14][i], opacity: 0, duration: 1.4, ease, stagger: .12, scrollTrigger: { trigger: '.covers__stage', start: 'top 80%' } });
 
