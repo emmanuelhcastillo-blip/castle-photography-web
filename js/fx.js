@@ -38,9 +38,9 @@
         c.strokeStyle = `rgba(255,245,230,${R() * .5 + .3})`; c.lineWidth = .7;
         c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + R() * l, y - l, x - l, y + R() * l, x + R() * l - l / 2, y + l); c.stroke();
       }
-      if (R() < .08) scratches.push({ x: R() * w, life: 4 + R() * 10 | 0, a: R() * .35 + .15 });
+      if (R() < .05) scratches.push({ x: R() * w, life: 2 + R() * 5 | 0, a: R() * .18 + .06 });
       scratches = scratches.filter(s => s.life-- > 0);
-      scratches.forEach(s => { s.x += (R() - .5) * 1.4; c.fillStyle = `rgba(255,248,236,${s.a})`; c.fillRect(s.x, 0, .8, h); });
+      scratches.forEach(s => { s.x += (R() - .5) * 1.4; c.fillStyle = `rgba(255,248,236,${s.a})`; c.fillRect(s.x, h * .1, .6, h * .8); });
     };
     frame();
     if (!reduce) loop(cv, frame, 18);
@@ -78,7 +78,7 @@
   /* ---------- golden-hour bokeh drifting up through the band */
   document.querySelectorAll('[data-fx="bokeh"]').forEach(cv => {
     const c = fit(cv, small ? .6 : .75).getContext('2d');
-    const dots = Array.from({ length: small ? 18 : 34 }, () => ({ x: R(), y: R(), r: R() * 26 + 6, v: R() * .02 + .006, a: R() * .35 + .08, ph: R() * 6, hue: 28 + R() * 18 }));
+    const dots = Array.from({ length: small ? 12 : 22 }, () => ({ x: R(), y: R(), r: R() * 18 + 4, v: R() * .02 + .006, a: R() * .2 + .05, ph: R() * 6, hue: 28 + R() * 18 }));
     const draw = s => {
       const w = cv.width, h = cv.height;
       c.clearRect(0, 0, w, h);
