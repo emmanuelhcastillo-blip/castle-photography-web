@@ -1,118 +1,193 @@
-# Prompts para Higgsfield · Castle Photography
+# Prompts para Higgsfield · Efectos, transiciones y overlays · Castle Photography
 
-Usa siempre **Image to Video** (imagen a vídeo) y sube la foto que indico. Así la persona, la ropa y el lugar son los tuyos de verdad, y la IA solo añade movimiento. Escribe el prompt tal cual, en inglés: los modelos lo entienden mejor.
+Esto no anima tus fotos: son **piezas de efecto** que yo pongo encima o entre tus fotos y secciones. Todos se hacen con **Text to Video** (texto a vídeo).
+
+**Fondo de cada vídeo.** Todos van sobre un fondo liso para poder incrustarlos en la web sin que se vea el recuadro:
+- **Fondo negro puro:** luz, humo, polvo y destellos. En la web el negro desaparece y queda solo la luz.
+- **Fondo verde puro (croma):** objetos sólidos, como el diafragma o la cámara. Yo quito el verde.
 
 **Ajustes para todos:**
-- La mejor calidad disponible, de 8 a 10 segundos.
+- 16:9 (salvo donde indico otra cosa), la máxima resolución, de 5 a 10 segundos.
 - Sin texto ni logos.
-- Descarga el MP4 sin marca de agua.
+- MP4 sin marca de agua.
 
-**Truco del scroll:** para que el vídeo avance con la rueda del ratón, como en la web de sastrería, necesito movimiento continuo y suave, sin cortes de cámara. Por eso todos los prompts piden un solo plano.
+**Paleta de la marca** (ya va dentro de los prompts): rojo de luz de laboratorio, ámbar de hora dorada, negro profundo.
 
-Pega este **prompt negativo** en todos (si la herramienta tiene campo "Negative"):
+Prompt **negativo** para todos (si la herramienta lo permite):
 
 ```
-cuts, scene change, morphing face, extra people, extra fingers, distorted hands, text, watermark, logo, flicker, fast zoom, shaky camera, cartoon, CGI look, oversaturated
+text, letters, watermark, logo, people, faces, hands, cartoon, low quality, flicker, compression artifacts, colored background, gradient background
+```
+
+---
+
+## A. Transiciones (entre secciones)
+
+### A1 · Quemado de película
+
+- **Archivo:** `A1-film-burn.mp4` · 5 s · fondo negro
+- **Uso:** pasa entre el portafolio y la sala oscura.
+
+```
+Real 35mm film burn transition on pure black background. A hole of hot orange and deep red light burns through the celluloid from the center outward, melting edges glowing white-hot, then the whole frame floods with light and fades back to black. Organic, analog, high detail, cinematic. Pure black background at the start and the end.
+```
+
+### A2 · Destello anamórfico que barre la pantalla
+
+- **Archivo:** `A2-flare-sweep.mp4` · 4 s · fondo negro
+- **Uso:** al cambiar de sección y al abrir las portadas.
+
+```
+A single horizontal anamorphic lens flare sweeps from left to right across a pure black background, long thin streak of warm amber light with a soft red halo, subtle rainbow edges, cinematic movie flare, smooth motion, then disappears. Pure black background.
+```
+
+### A3 · Obturador que se cierra y se abre
+
+- **Archivo:** `A3-shutter.mp4` · 3 s · fondo **verde**
+- **Uso:** transición de pantalla completa: se cierra sobre una sección y se abre en la siguiente.
+
+```
+Extreme close-up of a vintage camera leaf shutter, dark brushed metal blades rotating closed until the frame is fully covered, holding for a moment, then opening again. Physically accurate metal reflections, studio lighting, 3D product render, the open area of the shutter is pure chroma green #00FF00, everything outside the blades is pure chroma green #00FF00.
+```
+
+### A4 · Tinta que florece (máscara para revelar fotos)
+
+- **Archivo:** `A4-ink-reveal.mp4` · 6 s
+- **Uso:** las fotos aparecen dentro de la mancha de tinta mientras se expande.
+
+```
+Black ink drop falls into pure white water and blooms outward in slow motion, organic swirling tendrils spreading until the black ink fills the entire frame. Top-down view, high contrast, pure white background at the start, pure black at the end. No color.
 ```
 
 ---
 
-## 1. Portada: el muelle (el más importante)
+## B. Overlays en bucle (por encima de toda la web)
 
-- **Foto:** `foto-hero` (la chica de vestido rojo en el muelle).
-- **Formato:** 1:1 (cuadrado). Si no existe, 16:9.
-- **Archivo:** `01-hero-muelle.mp4`
+### B1 · Grano, polvo y rayas de película
 
-```
-Cinematic single continuous shot. The woman in the red dress stays seated on the wooden pier exactly as in the photo, same face, same pose. The wind moves her long dark hair slowly across her face, the dark blue water ripples and small waves pass under the pier. Very slow push-in of the camera toward her, 35mm film look, natural dusk light, fine film grain, shallow depth of field. No cuts, no new people, realistic.
-```
-
-## 2. Sala oscura: la chica pelirroja con luz de ventana
-
-- **Foto:** `foto-janela-vermelha` (la de las franjas de luz en la pared).
-- **Formato:** 9:16 (vertical).
-- **Archivo:** `02-sala-oscura.mp4`
+- **Archivo:** `B1-film-dust.mp4` · 8 s · bucle · fondo negro
+- **Uso:** capa muy sutil sobre toda la web, que sustituye el grano actual por uno real.
 
 ```
-Single continuous shot, static camera. The young woman with red hair sits against the wall exactly as in the photo, same face and clothes. The stripes of window light slowly slide across the wall and over her arms, as if the sun is moving behind blinds. She breathes softly and blinks once, a strand of red hair moves slightly. Moody, cinematic, 35mm film grain, deep shadows. No cuts, realistic.
+Authentic 35mm film overlay on pure black background: fine white dust specks, tiny hairs, occasional thin vertical scratches and gentle frame flicker, the way old projected film looks. Only white specks and scratches on black, nothing else. Seamless loop.
 ```
 
-## 3. Hora dorada: la chica tumbada con la luna
+### B2 · Fugas de luz cálidas
 
-- **Foto:** `foto-lua` (tumbada en el pasto seco, cielo azul y luna).
-- **Formato:** 16:9 (horizontal).
-- **Archivo:** `03-hora-dorada.mp4`
-
-```
-Single continuous shot, low angle from the grass. The woman lies on the dry golden grass exactly as in the photo, eyes closed, smiling softly. The tall dry grass in the foreground sways in a gentle wind, her hair moves a little, the moon stays in the blue sky. Very slow lateral camera slide to the right, warm late-afternoon light, 35mm film grain. No cuts, realistic, calm.
-```
-
-## 4. Portada ByKat: los hilos de crochet en movimiento
-
-- **Foto:** `capa-bykat` (la portada con los hilos y el halo).
-- **Formato:** 9:16.
-- **Archivo:** `04-bykat.mp4`
+- **Archivo:** `B2-light-leaks.mp4` · 10 s · bucle · fondo negro
+- **Uso:** respiran en los bordes de la portada y del pie de página.
 
 ```
-Subtle cinemagraph of the poster. The woman stays still, same face and pose. The flowing crochet yarn ribbons around her slowly wave like fabric in water, the golden halo behind her head glows and pulses gently, tiny dust particles float in the blue sky. Keep all the printed title text exactly as it is, sharp and unchanged. No cuts.
+Soft analog light leaks on pure black background, warm red, orange and amber glows slowly drifting in from the edges of the frame and fading, like light leaking into a film camera. Dreamy, organic, slow movement. Pure black center. Seamless loop.
 ```
 
-> Si el modelo deforma las letras de "ByKat", repítelo usando una versión de la foto sin texto (la original de la sesión), si la tienes.
+### B3 · Polvo en el haz del proyector
 
-## 5. "Silencia o relógio": el balón en el aire
-
-- **Foto:** la original del jugador **sin los textos**, si la tienes. Si no, la portada.
-- **Formato:** 9:16.
-- **Archivo:** `05-futebol.mp4`
+- **Archivo:** `B3-projector-beam.mp4` · 10 s · bucle · fondo negro
+- **Uso:** detrás de la sección de portadas, como si se proyectaran.
 
 ```
-Single continuous shot. The football player in the black and red shirt watches the ball in the air exactly as in the photo, same face. The ball spins slowly and drifts toward him in slow motion, his body leans into the header, the background trees stay motion-blurred. Late-afternoon light, sports editorial look, 35mm film grain. No cuts, realistic.
+A soft beam of white projector light enters diagonally from the top right on a pure black background, thousands of tiny dust particles floating slowly through the beam, volumetric light, cinema hall atmosphere. Seamless loop.
 ```
 
-## 6. Tú, el fotógrafo (sección "O fotógrafo")
+### B4 · Bokeh de hora dorada
 
-- **Foto:** tu foto con la cámara (la que me pasaste).
-- **Formato:** 9:16.
-- **Archivo:** `06-emmanuel.mp4`
-
-```
-Single continuous shot, static camera. The young man holds his camera pointed at the viewer exactly as in the photo, same face, same curly hair. He presses the shutter once, then slowly lowers the camera and gives a small confident smile to the viewer. Neutral background, soft studio light, 35mm film grain. No cuts, realistic.
-```
-
-## 7. Efectos de película (sin personas, para transiciones)
-
-Usa **Text to Video** (texto a vídeo) en 16:9, de 5 a 8 segundos. Te pido dos:
-
-**`07-light-leak.mp4`**
+- **Archivo:** `B4-golden-bokeh.mp4` · 10 s · bucle · fondo negro
+- **Uso:** sobre la franja de la luna y en la sección de reserva.
 
 ```
-Abstract analog film light leak on pure black background, warm red and orange light flares slowly bleeding in from the left edge and fading out, real 35mm film burn texture, dust and scratches, no objects, no people, seamless.
-```
-
-**`08-polvo-proyector.mp4`**
-
-```
-Pure black background with a soft beam of projector light from the top right, tiny dust particles floating slowly through the beam, very subtle, cinematic, no objects, no people, seamless loop.
+Out of focus golden hour bokeh circles slowly floating upward on a pure black background, warm amber and soft orange discs of light, some brighter, gentle sparkle, shallow depth of field, cinematic. Seamless loop.
 ```
 
 ---
+
+## C. Ambientes (la sala oscura)
+
+### C1 · Humo rojo
+
+- **Archivo:** `C1-red-smoke.mp4` · 10 s · bucle · fondo negro
+- **Uso:** detrás del texto "Ninguém precisa saber posar".
+
+```
+Slow curling smoke illuminated by a deep red darkroom safelight on pure black background, thin wisps drifting upward and dissolving, moody, high detail, volumetric. Seamless loop.
+```
+
+### C2 · Bandeja de revelado
+
+- **Archivo:** `C2-developer-tray.mp4` · 8 s · bucle
+- **Uso:** fondo de la sala oscura; la foto "se revela" encima.
+
+```
+Top-down macro shot of developer liquid in a photographic darkroom tray under a red safelight, gentle ripples moving across the dark liquid surface, red reflections, very dark and moody, no paper, no objects, no hands. Seamless loop.
+```
+
+### C3 · Bombilla roja de laboratorio
+
+- **Archivo:** `C3-safelight.mp4` · 6 s · bucle · fondo negro
+- **Uso:** brillo que late en la esquina de la sala oscura.
+
+```
+A vintage red darkroom safelight bulb glowing in pure darkness, warm red halo that gently pulses and softly flickers, glowing filament, everything else pure black. Seamless loop.
+```
+
+---
+
+## D. Objetos 3D de la marca
+
+### D1 · Diafragma que se abre (pantalla de carga)
+
+- **Archivo:** `D1-aperture.mp4` · 5 s · 1:1 · fondo **verde**
+- **Uso:** sustituye el diafragma que dibujé en código por un render real.
+
+```
+Photorealistic 3D render of a camera lens aperture diaphragm with six dark metal blades, viewed straight on, slowly rotating open from fully closed to fully open. Brushed black metal, thin red rim light, studio lighting. The opening in the center is pure chroma green #00FF00 and the background is pure chroma green #00FF00.
+```
+
+### D2 · Cámara de cine antigua girando
+
+- **Archivo:** `D2-camera-turntable.mp4` · 8 s · 1:1 · fondo **verde**
+- **Uso:** objeto de la marca en la sección "O fotógrafo" y en la reserva.
+
+```
+Photorealistic 3D turntable of a vintage 35mm film camera made of black metal and leather, slowly rotating 360 degrees, soft studio light with a warm red rim light, high detail, reflections on the lens glass. Pure chroma green #00FF00 background, no shadow on the background.
+```
+
+### D3 · Tira de película de 35 mm
+
+- **Archivo:** `D3-film-strip.mp4` · 8 s · 9:16 · fondo **verde**
+- **Uso:** pasa en diagonal detrás del título del portafolio.
+
+```
+A long strip of empty 35mm film negative with sprocket holes flowing and curling slowly through space in a gentle S curve, glossy amber celluloid, empty clear frames with no images, soft light. Pure chroma green #00FF00 background.
+```
+
+### D4 · Lente de cristal con reflejos
+
+- **Archivo:** `D4-lens-glass.mp4` · 6 s · 1:1 · fondo negro
+- **Uso:** detrás del botón principal y como acento al pasar el ratón.
+
+```
+Macro shot of a camera lens front glass element in darkness, coated glass reflections shifting in purple-free warm amber and red tones as the light moves slowly across it, concentric rings, cinematic, pure black background.
+```
+
+---
+
+## Prioridad si te queda poco tiempo
+
+1. **D1** · el diafragma de la pantalla de carga.
+2. **A3** · el obturador, para las transiciones.
+3. **B1** · el grano de película real.
+4. **C1** · el humo rojo de la sala oscura.
+5. **A1** · el quemado de película.
+6. **B2** · las fugas de luz.
+
+Con esos 6 la web cambia por completo. El resto es extra.
 
 ## Cómo mandármelos
 
-1. Descarga cada vídeo en la **máxima resolución**.
-2. Ponle el nombre que indico (`01-hero-muelle.mp4`, etc.).
-3. Súbelos aquí al chat. Si son muchos, de dos en dos.
-4. Si un resultado deforma la cara o las manos, **no lo mandes**: genera otra vez con el mismo prompt. Prefiero pocos vídeos perfectos que muchos con fallos.
+- Nombre exacto del archivo (`D1-aperture.mp4`, etc.) y máxima resolución.
+- Si el fondo no sale **liso** (negro puro o verde puro), vuelve a generarlo: un fondo con degradado no se puede incrustar.
+- Si aparecen letras, caras o manos, vuelve a generarlo.
+- Súbelos aquí de dos en dos si pesan mucho.
 
-## Qué hago yo con cada uno
-
-| Vídeo | Dónde va | Efecto |
-|---|---|---|
-| 01 muelle | Portada | El vídeo avanza fotograma a fotograma con el scroll, como en la web de sastrería |
-| 02 sala oscura | Cámara escura | La luz se mueve mientras la frase se ilumina palabra a palabra |
-| 03 hora dorada | Franja de la luna | El vídeo corre mientras la imagen se abre a pantalla completa |
-| 04 y 05 | Portadas | Las portadas cobran vida al pasar el ratón |
-| 06 Emmanuel | Sobre mí | Disparas y bajas la cámara cuando la sección aparece |
-| 07 y 08 | Transiciones y fondo | Entre escenas y detrás de la sala oscura |
-
-Los comprimo para web y en el móvil se ven en versión ligera. Además, todo funciona con la foto fija si el vídeo no carga.
+Yo los recorto, les quito el fondo, los comprimo para web y los coloco. Si un vídeo no carga o el visitante tiene activado "reducir movimiento", la web se ve igual sin ellos.
