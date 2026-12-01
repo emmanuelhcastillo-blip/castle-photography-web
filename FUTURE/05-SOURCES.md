@@ -1,0 +1,7 @@
+# Sources and provenance
+Checked 2026-12-01.
+- Source code and actual site: https://github.com/emmanuelhcastillo-blip/castle-photography-web/tree/cb96464b8e46057572561204c79bcb6d3b8eb27e ; https://emmanuelhcastillo-blip.github.io/castle-photography-web/?lang=es ; security branch PR https://github.com/emmanuelhcastillo-blip/castle-photography-web/pull/27
+- GitHub Pages restrictions (commercial transactions/SaaS): https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits . Portfolio is distinct from a paid platform; confirm acceptable use before expansion.
+- Supabase Auth: https://supabase.com/docs/guides/auth/architecture ; row-level security https://supabase.com/docs/guides/database/postgres/row-level-security ; private storage https://supabase.com/docs/guides/storage/security/access-control ; expiring signed URLs https://supabase.com/docs/guides/storage/security/signing-keys .
+- Hosting research candidates: https://developers.cloudflare.com/pages/ ; https://developers.cloudflare.com/pages/platform/limits/ ; https://www.cloudflare.com/plans/developer-platform/ . No host chosen, no account created, no cost guaranteed.
+- Existing public source and browser observation support the audit; proposed commercial features and financial inputs are hypotheses. No external price validation or customer interviews performed in this inspection. Do not imply production performance based on a single smoke run.

@@ -1,0 +1,18 @@
+# Tools and delivery workflow
+## Verified working environment
+Box main: /workspace/castle-inspection/site (public clone); Node 24.21.0, npm 11.19.0, Python 3.12.3, Google Chrome 157.0.8103.38. Existing _qa dependencies installed; Playwright works with Chrome executable /usr/bin/google-chrome. Blender and ffmpeg were not found on PATH; install only if a concrete deliverable requires them, after checking disk, permissions, licensing and expense. No need for them for quote forms or member login. Box live view: https://box.simular.ai/box/ (user can take over sign-in/2FA). Work directories and evidence stay local; don't store secrets in public repo.
+## Suggested tools by job (not all installed)
+- Existing HTML/CSS/JS/GSAP/ScrollTrigger/Lenis; use current architecture. For scoped new static code use native modules, no framework by default.
+- Git + GitHub branches/PRs, Playwright with real Chrome, current HTML/CSS validation, axe accessibility, Lighthouse for repeatable comparative measurements. Install other browser engines if available. Node scripts for resource/link checks.
+- Python/Pillow or ImageMagick for actual image optimization, ffmpeg for approved video transcodes, Blender for a specific intentional 3D asset only, SVG/CSS/Canvas for lighter effects. Check actual need and licenses; avoid massive tool installation. Use original photos and verify consent for public display. Do not expose user media or font files outside approved use.
+- Browser devtools/performance tracing, screenshots at 390x844 and 1440x900, mobile reduced-motion and normal-motion checks. Compare measured before/after under same conditions.
+## Working method for any AI
+1. Read AGENTS.md, inspect current main and active PRs. Branch from exact current main; never use research branch as deploy source.
+2. Select one ticket, state acceptance criteria and files affected. Build local isolated preview. No secrets, production data, DNS or billing changes.
+3. Run baseline and candidate in real browsers. Existing README commands: npm --prefix _qa ci; node _qa/serve.mjs; CASTLE_CHROMIUM=/usr/bin/google-chrome npm --prefix _qa test -- --project=chromium. Review stale tests rather than reporting false pass. Record errors, captures, tests, commit SHA. Ensure both language/theme and actual business flow.
+4. Commit a coherent change, open review PR with before/after and rollback. If blocked, report exact blocker; do not claim deployed. Deploy only when approved and tested. Use independent hosting for transaction platform.
+5. Stop after a completed usable milestone; do not generate endless architecture documents. Update research handoff with findings.
+## Release checklist
+Homepage comparison, mobile menu, hero, 17-image gallery, theme switching, three languages, simple mode, links, booking message, console/network errors, keyboard, privacy, SEO and 404. Verify no added initial requests for feature assets until accessed; no unapproved pricing. Explicit tests for malformed input, no JS fallback, invalid selections. Security test must verify isolation, not merely hide a URL.
+## Continuity and multi-agent
+Repository AGENTS.md + versioned documentation is the durable handoff for any coding AI. Work with roles (design/code/security/finance) as review responsibilities, not pretend autonomous agents. Codex or another actual multi-agent runtime may execute independent tasks if enabled; coordinate through branches and one reviewer. This chat cannot reconfigure its own tool access, permanently force every future conversation to use all tools, or guarantee simultaneous autonomous agents. Prefer a small job with verified results. No ongoing background activity promised.

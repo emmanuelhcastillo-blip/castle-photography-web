@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01",
+  "commit": "cb96464b8e46057572561204c79bcb6d3b8eb27e",
+  "url": "https://emmanuelhcastillo-blip.github.io/castle-photography-web/?lang=es",
+  "browser": "Google Chrome 157.0.8103.38",
+  "motion": "no-preference",
+  "measurements": "single run, no throttling; submission intercepted; no messages sent",
+  "results": [
+    {
+      "device": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "http": 200,
+      "lang": "es",
+      "frames": 17,
+      "scrollWidth": 1440,
+      "resources": 27,
+      "transferBytes": 465348,
+      "loadEventEndMs": 595,
+      "checks": {
+        "galleryOpened": true,
+        "galleryClosed": true,
+        "themeBefore": "light",
+        "themeAfter": "dark",
+        "bookingEncodedName": "Teste & Cliente",
+        "simpleVisible": true
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    {
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "http": 200,
+      "lang": "es",
+      "frames": 17,
+      "scrollWidth": 390,
+      "resources": 25,
+      "transferBytes": 416945,
+      "loadEventEndMs": 309,
+      "checks": {
+        "galleryOpened": true,
+        "galleryClosed": true,
+        "themeBefore": "light",
+        "themeAfter": "dark",
+        "bookingEncodedName": "Teste & Cliente",
+        "simpleVisible": true
+      },
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  ]
+}
