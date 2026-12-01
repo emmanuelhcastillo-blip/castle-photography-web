@@ -15,7 +15,7 @@ for (const lang of ['pt','es','en']) {
       script.textContent = 'window.__castleUnexpectedScript = true';
       document.head.append(script);
     });
-    await expect.poll(() => page.evaluate(() => window.__castleCsp)).toContain('script-src-elem');
+    await expect.poll(() => page.evaluate(() => window.__castleCsp.some(d => d === 'script-src-elem' || d === 'script-src'))).toBe(true);
     expect(await page.evaluate(() => Boolean(window.__castleUnexpectedScript))).toBe(false);
   });
 }

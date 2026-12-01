@@ -72,7 +72,11 @@
     .to({}, { duration: .1 }, 15);
 
   /* play only while the phone is on screen */
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? tl.play() : tl.pause()), { threshold: .15 }).observe(phone);
+  let visible = !('IntersectionObserver' in window);
+  const sync = () => visible && !document.hidden ? tl.play() : tl.pause();
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, { threshold: .15 }).observe(phone);
+  else sync();
+  document.addEventListener('visibilitychange', sync);
 
   /* ---------- the phone turns towards you with the scroll, and leans to the pointer */
   const restY = matchMedia('(max-width: 980px)').matches ? -10 : -16;
@@ -85,8 +89,8 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     wrap.addEventListener('pointermove', e => {
       const r = wrap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      gsap.to(phone, { rotationZ: 2 + x * 3, duration: .8, ease: 'power3.out' });
-      gsap.to(q('.phone-wrap'), { x: x * 18, y: y * 12, duration: .8, ease: 'power3.out' });
+      gsap.to(phone, { rotationZ: 2 + x * 3, duration: .8, ease: 'power3.out', overwrite: 'auto' });
+      gsap.to(q('.phone-wrap'), { x: x * 18, y: y * 12, duration: .8, ease: 'power3.out', overwrite: 'auto' });
     });
   }
 })();
