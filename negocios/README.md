@@ -5,3 +5,6 @@ No automatic membership, customer registration or confirmed booking. Request a r
 
 ## Verified results (2026-12-01)
 Chrome on Box: 1440x900, 390x844, 320x740; 5 services, three languages, two themes, no horizontal overflow at tested widths/languages, validation, clipboard, recurring proposal, actual request encoded and intercepted by Playwright, no CSP violations, JS errors or failed requests. No-JS fallback contact verified. Candidate original gallery, booking and footer link verified. Six full-page theme screenshots and results saved to /workspace/castle-inspection/evidence/business-*.png and business-smoke-final.json. No message sent or live checkout performed. Firefox/Safari and external WhatsApp redirect not tested; no performance benchmark or full original homepage visual comparison. Main unchanged. No new render was generated; existing portfolio images and original static grain texture are reused.
+
+## Optical gateway
+See [GATEWAY.md](GATEWAY.md) for the two-way connection, tests and remaining limitations.
