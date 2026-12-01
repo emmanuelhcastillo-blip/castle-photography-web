@@ -5,7 +5,7 @@ const defaultURL = 'http://127.0.0.1:4173/castle-photography-web/';
 
 export default defineConfig({
   testDir: '.',
-  testMatch: '**/*.spec.mjs',
+  testMatch: ['**/current-site.spec.mjs', '**/security.spec.mjs'], // site.spec.mjs targets the previous redesign; retained for historical comparison.
   fullyParallel: true,
   workers: 3,
   use: {

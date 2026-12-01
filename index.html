@@ -2,6 +2,8 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sq9VO3Z52H0nc+CuW7emZ9gNbjGs5j/eaLPUYnwhFKA=' 'sha256-WhG7Ohsm/PISQu+8NsNZo1GZXbnwTudj9tgDzyU+W0Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; form-action https://wa.me https://api.whatsapp.com https://www.whatsapp.com https://web.whatsapp.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Castle Photography: fotógrafo de retratos em Boa Vista, RR</title>
 <script>
@@ -124,12 +126,12 @@
 <script defer src="js/vendor/gsap.min.js?v=20261130u"></script>
 <script defer src="js/vendor/ScrollTrigger.min.js?v=20261130u"></script>
 <script defer src="js/vendor/lenis.min.js?v=20261130u"></script>
-<script defer src="js/lens.js?v=20261130u"></script>
+<script defer src="js/lens.js?v=20261201-internal2"></script>
 <script defer src="js/mark.js?v=20261130u"></script>
-<script defer src="js/castle.js?v=20261130u"></script>
-<script defer src="js/fx.js?v=20261130u"></script>
-<script defer src="js/book.js?v=20261130u"></script>
-<script defer src="js/reel.js?v=20261130u"></script>
+<script defer src="js/castle.js?v=20261201-internal2"></script>
+<script defer src="js/fx.js?v=20261201-internal2"></script>
+<script defer src="js/book.js?v=20261201-security1"></script>
+<script defer src="js/reel.js?v=20261201-internal2"></script>
 </head>
 <body>
 <a data-i18n="t001" class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -563,7 +565,7 @@
         <div class="field"><label data-i18n="t169" for="f-hora">Horário</label>
           <select id="f-hora"><option data-i18n="t170">Fim de tarde</option><option data-i18n="t171">Manhã cedo</option><option data-i18n="t172">Outro horário</option></select></div>
         <div class="field field--full"><label data-i18n="t173" for="f-nome">Seu nome</label>
-          <input id="f-nome" type="text" autocomplete="name" required aria-describedby="f-nome-err">
+          <input id="f-nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="f-nome-err">
           <p data-i18n="t174" class="field__err" id="f-nome-err" hidden>Escreva o seu nome para a mensagem.</p></div>
         <input type="hidden" name="text" id="f-text" value="Olá! Quero reservar uma sessão com a Castle Photography.">
         <div class="form-actions">
@@ -599,6 +601,6 @@
 </footer>
 
 <div data-i18n-aria-label="a022" class="lb" role="dialog" aria-modal="true" aria-label="Foto em tamanho grande"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="lb__no"></span><button data-i18n-aria-label="a023" class="lb__close" type="button" aria-label="Fechar">&times;</button></div>
-<script src="js/i18n.js?v=20261130u"></script>
+<script src="js/i18n.js?v=20261201-security1"></script>
 </body>
 </html>

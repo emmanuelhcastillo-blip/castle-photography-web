@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const hasGsap = typeof window.gsap !== 'undefined';
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   const ease = 'expo.out';
 
   /* ---------- theme: Papel / Câmara escura through an iris from the button */
@@ -31,7 +31,7 @@
     document.startViewTransition(() => setTheme(next)).ready.then(() => {
       root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
         { duration: 750, easing: 'cubic-bezier(.76,0,.24,1)', pseudoElement: '::view-transition-new(root)' });
-    });
+    }).catch(() => {});
   }));
 
   /* ---------- booking: the message WhatsApp opens with */
@@ -39,11 +39,13 @@
   if (form) form.addEventListener('submit', e => {
     const v = id => document.getElementById(id).value.trim();
     const nome = document.getElementById('f-nome'), err = document.getElementById('f-nome-err');
-    if (!v('f-nome')) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
+    if (!v('f-nome') || v('f-nome').length > 120) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
     nome.removeAttribute('aria-invalid'); err.hidden = true;
     const sel = id => { const el = document.getElementById(id); return el.options ? el.options[el.selectedIndex].text.trim() : el.value.trim(); };
     const tpl = (window.CASTLE_I18N && CASTLE_I18N.t('_form')) || 'Olá! Sou {nome}. Quero reservar: {pacote}. Local: {local}. Horário: {hora}. Pode me passar os dias disponíveis?';
-    document.getElementById('f-text').value = tpl.replace('{nome}', v('f-nome')).replace('{pacote}', sel('f-pacote')).replace('{local}', sel('f-local')).replace('{hora}', sel('f-hora').toLowerCase());
+    document.getElementById('f-text').value = tpl.replace(/\{(nome|pacote|local|hora)\}/g, (_, key) => ({
+      nome: v('f-nome'), pacote: sel('f-pacote'), local: sel('f-local'), hora: sel('f-hora').toLowerCase()
+    })[key]);
   });
 
   /* ---------- lightbox: the frame grows into the screen */
@@ -55,7 +57,7 @@
     if (document.startViewTransition && !reduce) {
       img.style.viewTransitionName = 'lbimg';
       const vt = document.startViewTransition(() => { img.style.viewTransitionName = ''; lbImg.style.viewTransitionName = 'lbimg'; go(); });
-      vt.finished.then(() => { lbImg.style.viewTransitionName = ''; });
+      vt.finished.catch(() => {}).finally(() => { lbImg.style.viewTransitionName = ''; });
     } else go();
   }
   function closeLb() {
@@ -64,12 +66,26 @@
     if (document.startViewTransition && !reduce && last) {
       lbImg.style.viewTransitionName = 'lbimg';
       const vt = document.startViewTransition(() => { lbImg.style.viewTransitionName = ''; last.style.viewTransitionName = 'lbimg'; done(); });
-      vt.finished.then(() => { last.style.viewTransitionName = ''; });
+      const closingImage = last;
+      vt.finished.catch(() => {}).finally(() => { closingImage.style.viewTransitionName = ''; });
     } else done();
   }
   document.querySelectorAll('.frame, .cover').forEach(f => f.addEventListener('click', () => openLb(f)));
   lb.addEventListener('click', closeLb);
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  addEventListener('keydown', e => {
+    if (lb.classList.contains('open')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+      if (e.key === 'Tab') { e.preventDefault(); lb.querySelector('.lb__close').focus(); }
+      return;
+    }
+    if (e.key === 'Escape') {
+      const open = document.querySelector('.nav details[open]');
+      if (open) { open.open = false; open.querySelector('summary').focus(); }
+    }
+  });
+  document.querySelectorAll('.nav__mobile a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    a.closest('details').open = false;
+  }));
 
   /* ---------- nav: light over the opening shot, paper after it, hides while reading down */
   const nav = document.querySelector('.nav'), hero = document.querySelector('.hero');
@@ -83,7 +99,11 @@
     if (y < lastY - 2) nav.classList.remove('is-hidden');
     lastY = y;
   }
-  addEventListener('scroll', () => onScrollNav(scrollY), { passive: true });
+  let navFrame = 0;
+  function queueNav() {
+    if (!navFrame) navFrame = requestAnimationFrame(() => { navFrame = 0; onScrollNav(scrollY); });
+  }
+  addEventListener('scroll', queueNav, { passive: true });
 
   /* ---------- FAQ answers open with a measured height */
   document.querySelectorAll('.faq details').forEach(d => {
@@ -124,13 +144,13 @@
   let lenis = null;
   if (window.Lenis) {
     lenis = new Lenis({ lerp: .085, smoothWheel: true });
-    lenis.on('scroll', ({ scroll }) => { ScrollTrigger.update(); onScrollNav(scroll); });
+    lenis.on('scroll', () => { ScrollTrigger.update(); queueNav(); });
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const menu = a.closest('details'); if (menu) menu.open = false;
       const id = a.getAttribute('href'); if (id.length < 2) return;
-      const t = document.querySelector(id); if (!t) return;
+      const t = document.getElementById(id.slice(1)); if (!t) return;
       e.preventDefault(); lenis.scrollTo(t, { offset: 0, duration: 1.6 });
     }));
   }
@@ -271,11 +291,23 @@
 
   /* ---------- the edit print changes with the row being read */
   const prints = gsap.utils.toArray('.edit__print img');
-  let cyc = null;
+  let cyc = null, printList = [], printIndex = 0, printVisible = false;
+  const setPrint = n => prints.forEach((im, i) => im.classList.toggle('is-on', i === n));
+  const syncPrint = () => {
+    clearInterval(cyc); cyc = null;
+    if (printVisible && !document.hidden && printList.length > 1) {
+      cyc = setInterval(() => setPrint(printList[++printIndex % printList.length]), 1800);
+    }
+  };
+  const printHost = document.querySelector('.edit__print');
+  if (printHost && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { printVisible = entries[0].isIntersecting; syncPrint(); }).observe(printHost);
+  } else printVisible = true;
+  document.addEventListener('visibilitychange', syncPrint);
   const showPrint = spec => {
-    clearInterval(cyc); const list = spec.split(',').map(Number); let k = 0;
-    const set = n => prints.forEach((im, i) => im.classList.toggle('is-on', i === n));
-    set(list[0]); if (list.length > 1) cyc = setInterval(() => set(list[++k % list.length]), 1800);
+    printList = spec.split(',').map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < prints.length);
+    if (!printList.length) { syncPrint(); return; }
+    printIndex = 0; setPrint(printList[0]); syncPrint();
   };
   gsap.utils.toArray('.edit-list li[data-show]').forEach(li => {
     ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 60%', onToggle: s => s.isActive && showPrint(li.dataset.show) });

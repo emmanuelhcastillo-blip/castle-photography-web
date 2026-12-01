@@ -5,17 +5,47 @@
   const d = document.documentElement, lang = d.dataset.lang || 'pt', T = D[lang] || {};
   const t = k => (T[k] != null ? T[k] : (D.pt[k] != null ? D.pt[k] : ''));
   window.CASTLE_I18N = { lang, t, locale: { pt: 'pt-BR', es: 'es', en: 'en' }[lang] };
+  // The translation dictionary only permits the small set of presentational tags used by the page.
+  // Construct nodes explicitly: future dictionary changes cannot introduce executable markup.
+  function renderTranslation(el, value) {
+    const frag = document.createDocumentFragment(), stack = [frag];
+    const tokens = value.split(/(<[^>]*>)/g);
+    for (const token of tokens) {
+      if (!token) continue;
+      const current = stack[stack.length - 1];
+      const opening = /^<(span|em)(?: class="(soft|sr-only)")?>$/.exec(token);
+      const closing = /^<\/(span|em)>$/.exec(token);
+      if (opening) {
+        const node = document.createElement(opening[1]);
+        if (opening[2] && opening[1] === 'span') node.className = opening[2];
+        current.appendChild(node); stack.push(node);
+      } else if (closing && stack.length > 1 && current.localName === closing[1]) {
+        stack.pop();
+      } else if (token === '<br>') {
+        current.appendChild(document.createElement('br'));
+      } else {
+        current.appendChild(document.createTextNode(token));
+      }
+    }
+    el.replaceChildren(frag);
+  }
   if (lang !== 'pt') {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const v = T[el.dataset.i18n]; if (v == null) return;
-      if (v.indexOf('<') > -1) { el.innerHTML = v; return; }
+      if (v.indexOf('<') > -1) { renderTranslation(el, v); return; }
       if (!el.children.length) { el.textContent = v; return; }
       let best = null;
       el.childNodes.forEach(n => { if (n.nodeType === 3 && n.nodeValue.trim() && (!best || n.nodeValue.trim().length > best.nodeValue.trim().length)) best = n; });
-      if (best) best.nodeValue = best.nodeValue.replace(best.nodeValue.trim(), v);
+      if (best) best.nodeValue = best.nodeValue.replace(best.nodeValue.trim(), () => v);
     });
     ['aria-label', 'data-cursor', 'title', 'href'].forEach(a => document.querySelectorAll('[data-i18n-' + a + ']').forEach(el => {
-      const v = T[el.getAttribute('data-i18n-' + a)]; if (v != null) el.setAttribute(a, v);
+      const v = T[el.getAttribute('data-i18n-' + a)];
+      if (typeof v !== 'string') return;
+      if (a === 'href') {
+        let url; try { url = new URL(v); } catch (_) { return; }
+        if (url.origin !== 'https://wa.me' || url.username || url.password || url.pathname !== '/5595991476397') return;
+      }
+      el.setAttribute(a, v);
     }));
     if (T._title) document.title = T._title;
     const md = document.querySelector('meta[name="description"]'); if (md && T._desc) md.setAttribute('content', T._desc);

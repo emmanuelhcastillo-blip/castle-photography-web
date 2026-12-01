@@ -51,35 +51,48 @@
   const U = n => gl.getUniformLocation(pr, n);
   const uRes = U('res'), uI = U('ires'), uM = U('m'), uT = U('time'), uH = U('hov'), uP = U('pos');
 
-  let ready = false, visible = true, raf = 0;
+  let ready = false, visible = !('IntersectionObserver' in window), raf = 0, lost = false;
   const mouse = { x: .5, y: .5, tx: .5, ty: .5, h: 0, th: 0 };
   function start() {
+    if (lost || ready || !img.naturalWidth) return;
     const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch (e) { return; }
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch (e) { gl.deleteTexture(tex); return; }
     gl.uniform2f(uI, img.naturalWidth, img.naturalHeight);
-    ready = true; size(); box.classList.add('gl-on'); loop();
+    ready = true; size(); schedule();
   }
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const w = box.clientWidth, h = box.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const width = Math.max(1, Math.round(w * dpr)), height = Math.max(1, Math.round(h * dpr));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uRes, canvas.width, canvas.height);
     const op = getComputedStyle(img).objectPosition.split(' ').map(v => parseFloat(v) / 100);
     gl.uniform2f(uP, isNaN(op[0]) ? .5 : op[0], isNaN(op[1]) ? .5 : op[1]);
   }
   function loop(t) {
     raf = 0;
-    if (!ready || !visible) return;
+    if (!ready || !visible || document.hidden || lost || gl.isContextLost()) return;
     mouse.x += (mouse.tx - mouse.x) * .08; mouse.y += (mouse.ty - mouse.y) * .08; mouse.h += (mouse.th - mouse.h) * .06;
     gl.uniform2f(uM, mouse.x, mouse.y); gl.uniform1f(uH, mouse.h); gl.uniform1f(uT, (t || 0) / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    raf = requestAnimationFrame(loop);
+    box.classList.add('gl-on');
+    schedule();
   }
   stage.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mouse.tx = (e.clientX - r.left) / r.width; mouse.ty = (e.clientY - r.top) / r.height; mouse.th = 1; });
   stage.addEventListener('pointerleave', () => { mouse.th = 0; });
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(box);
-  addEventListener('resize', () => ready && size());
+  function schedule() { if (ready && visible && !document.hidden && !lost && !raf) raf = requestAnimationFrame(loop); }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) schedule(); else stop(); }).observe(box);
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : schedule());
+  canvas.addEventListener('webglcontextlost', () => { lost = true; ready = false; stop(); box.classList.remove('gl-on'); });
+  let resizeFrame = 0;
+  addEventListener('resize', () => {
+    if (ready && !lost && !resizeFrame) resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; if (ready && !lost) size(); });
+  }, { passive: true });
   if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
 })();

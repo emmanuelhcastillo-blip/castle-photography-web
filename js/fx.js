@@ -9,21 +9,27 @@
   /* run a draw loop only while its canvas is visible and the tab is open */
   const loop = (cv, draw, fps = 30) => {
     let on = false, raf = 0, last = 0;
-    const tick = t => { raf = requestAnimationFrame(tick); if (t - last < 1000 / fps) return; last = t; draw(t / 1000); };
+    const tick = t => { raf = 0; if (!on || document.hidden || !cv.isConnected) return; if (t - last >= 1000 / fps) { last = t; draw(t / 1000); } go(); };
     const go = () => { if (on && !document.hidden && !raf) raf = requestAnimationFrame(tick); };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-    new IntersectionObserver(es => { on = es[0].isIntersecting; on ? go() : stop(); }).observe(cv);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { on = es[0].isIntersecting; on ? go() : stop(); }).observe(cv);
+    else { on = true; go(); }
+    cv.addEventListener('webglcontextlost', () => { on = false; stop(); cv.style.visibility = 'hidden'; });
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : go());
   };
   const fit = (cv, scale) => {
-    const r = () => { cv.width = Math.max(1, cv.clientWidth * scale | 0); cv.height = Math.max(1, cv.clientHeight * scale | 0); };
-    r(); new ResizeObserver(r).observe(cv); return cv;
+    const r = () => {
+      const w = Math.max(1, cv.clientWidth * scale | 0), h = Math.max(1, cv.clientHeight * scale | 0);
+      if (cv.width !== w) cv.width = w;
+      if (cv.height !== h) cv.height = h;
+    };
+    r(); if ('ResizeObserver' in window) new ResizeObserver(r).observe(cv); else addEventListener('resize', r, {passive:true}); return cv;
   };
 
   /* ---------- 35mm dust, hairs, scratches and gate flicker */
   document.querySelectorAll('[data-fx="dust"]').forEach(cv => {
     if (getComputedStyle(cv).display === 'none') return;
-    const c = fit(cv, weak ? .35 : .6).getContext('2d');
+    const c = fit(cv, weak ? .35 : .6).getContext('2d'); if (!c) return;
     let scratches = [];
     const frame = () => {
       const w = cv.width, h = cv.height;
@@ -73,14 +79,14 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't');
-    const draw = s => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, s); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const draw = s => { if (gl.isContextLost()) return; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, s); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     draw(12);
     if (!reduce) loop(cv, draw, weak ? 18 : 30);
   });
 
   /* ---------- golden-hour bokeh drifting up through the band */
   document.querySelectorAll('[data-fx="bokeh"]').forEach(cv => {
-    const c = fit(cv, small ? .6 : .75).getContext('2d');
+    const c = fit(cv, small ? .6 : .75).getContext('2d'); if (!c) return;
     const dots = Array.from({ length: weak ? 10 : 22 }, () => ({ x: R(), y: R(), r: R() * 18 + 4, v: R() * .02 + .006, a: R() * .2 + .05, ph: R() * 6, hue: 28 + R() * 18 }));
     const draw = s => {
       const w = cv.width, h = cv.height;
@@ -100,7 +106,7 @@
   /* ---------- an anamorphic flare sweeps through each scene title as it arrives */
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return; io.unobserve(e.target);
+      if (!e.isIntersecting) return; io.unobserve(e.target); if (typeof e.target.animate !== 'function') return;
       const f = document.createElement('span'); f.className = 'flare'; f.setAttribute('aria-hidden', 'true'); e.target.appendChild(f);
       f.animate([{ transform: 'translate(-100%,-50%) scaleY(1)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'translate(160%,-50%) scaleY(.4)', opacity: 0 }],
         { duration: 1500, delay: 250, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => f.remove();
