@@ -5,3 +5,5 @@ Start with [FUTURE/README.md](FUTURE/README.md). This branch is a research hando
 - Never commit customer data, credentials or detailed exploitable backend findings to this public repository. Keep sensitive findings private.
 - Run tests in a real browser. Distinguish tested, implemented, proposed and blocked. Never claim a mock button is integrated. No purchase, paid infrastructure, public release or DNS change without appropriate authorization.
 - Open at most one small, working commercial feature at a time. Verify it before starting the next. Read FUTURE/03-EXECUTION.md for the gate and acceptance criteria.
+
+- For visual work, read FUTURE/09-PRODUCTION-STUDIO.md. Use the verified virtual workstation and actual Castle assets. External/generated reference images are not implementation evidence; show real before/after browser captures and editable source for any new render. Do not substitute concept art for functional deliverables.
