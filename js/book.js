@@ -23,12 +23,19 @@
       p2: 'And above all Edward Bernays, Freud\'s nephew, who in 1928 wrote the manual from which half a century of propaganda, the Cuban kind included, learned to manufacture consent without anyone feeling it was being manufactured.\n\nThe same mechanisms that held up sixty years of a system did not disappear. They changed clothes. Today they live in an algorithm, in a brand, in an influencer doing exactly what a square full of people did in 1962.\n\nI wrote this book from inside the island, not from the comfortable distance of someone who already left. It is a reckoning, and also a love letter to the people still there, learning to see.'
     }
   };
-  const html = t => t.split('\n\n').map(p => `<span class="para">${p}</span>`).join('');
+  function paragraphs(el, text) {
+    const frag = document.createDocumentFragment();
+    for (const p of text.split('\n\n')) {
+      const span = document.createElement('span');
+      span.className = 'para'; span.textContent = p; frag.appendChild(span);
+    }
+    el.replaceChildren(frag);
+  }
   function setLang(l) {
     const d = T[l] || T.pt;
     sec.querySelectorAll('[data-bk]').forEach(el => {
       const k = el.dataset.bk; if (!(k in d)) return;
-      if (k === 'p1' || k === 'p2') el.innerHTML = html(d[k]); else el.textContent = d[k];
+      if (k === 'p1' || k === 'p2') paragraphs(el, d[k]); else el.textContent = d[k];
     });
     sec.setAttribute('lang', l === 'pt' ? 'pt-BR' : l);
   }

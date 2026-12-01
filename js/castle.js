@@ -39,11 +39,13 @@
   if (form) form.addEventListener('submit', e => {
     const v = id => document.getElementById(id).value.trim();
     const nome = document.getElementById('f-nome'), err = document.getElementById('f-nome-err');
-    if (!v('f-nome')) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
+    if (!v('f-nome') || v('f-nome').length > 120) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
     nome.removeAttribute('aria-invalid'); err.hidden = true;
     const sel = id => { const el = document.getElementById(id); return el.options ? el.options[el.selectedIndex].text.trim() : el.value.trim(); };
     const tpl = (window.CASTLE_I18N && CASTLE_I18N.t('_form')) || 'Olá! Sou {nome}. Quero reservar: {pacote}. Local: {local}. Horário: {hora}. Pode me passar os dias disponíveis?';
-    document.getElementById('f-text').value = tpl.replace('{nome}', v('f-nome')).replace('{pacote}', sel('f-pacote')).replace('{local}', sel('f-local')).replace('{hora}', sel('f-hora').toLowerCase());
+    document.getElementById('f-text').value = tpl.replace(/\{(nome|pacote|local|hora)\}/g, (_, key) => ({
+      nome: v('f-nome'), pacote: sel('f-pacote'), local: sel('f-local'), hora: sel('f-hora').toLowerCase()
+    })[key]);
   });
 
   /* ---------- lightbox: the frame grows into the screen */
