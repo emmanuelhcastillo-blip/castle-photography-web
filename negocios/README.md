@@ -1,0 +1,4 @@
+# Castle Business first usable slice
+Separate public-facing commercial inquiry tab, no accounts, database, billing, new pricing or DNS changes. Uses the existing owner portfolio artwork and brand fonts/tokens; independent assets loaded only on the new page; one extra footer link on the candidate homepage. Candidate intentionally noindex pending review.
+Run from worktree: python3 -m http.server 8766 --bind 127.0.0.1; then CASTLE_CAPTURE_DIR=/path/to/evidence node _qa/business-smoke.mjs (requires existing locked _qa dependencies + Chrome). Test intercepts WhatsApp; no real messages sent. The form has native contact fallback if JS disabled. Data is shared with WhatsApp when opened, not only on final send.
+No automatic membership, customer registration or confirmed booking. Request a recurring proposal via the real existing contact; validate demand first. Do not merge until owner has reviewed the actual local preview; existing security PR #27 remains separate.
