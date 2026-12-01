@@ -27,3 +27,5 @@
 @keyframes castle-iris-close{0%{clip-path:polygon(50% -180%,240% -65%,240% 165%,50% 280%,-140% 165%,-140% -65%)}47%,100%{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%)}}
 @keyframes castle-iris-open{0%,49%{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%)}100%{clip-path:polygon(50% -180%,240% -65%,240% 165%,50% 280%,-140% 165%,-140% -65%)}}
 @media(prefers-reduced-motion:reduce){.castle-gate,.castle-gate__blades{transition:none}::view-transition{background:transparent}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none}::view-transition-old(root){display:none}}
+
+@media(max-width:480px){.mast nav{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.mast nav .castle-gate{grid-column:1/-1;justify-self:stretch}.mast nav .castle-gate__arrow{margin-left:auto}}
