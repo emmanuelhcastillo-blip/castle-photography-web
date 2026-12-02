@@ -45,12 +45,15 @@
     const tpl = (window.CASTLE_I18N && CASTLE_I18N.t('_form')) || 'Olá! Sou {nome}. Quero reservar: {pacote}. Local: {local}. Horário: {hora}. Pode me passar os dias disponíveis?';
     const locale=root.dataset.lang || 'pt';
     const noPhoto=document.getElementById('f-pacote').selectedIndex===4;
+    const period=document.getElementById('f-hora'), periodError=document.getElementById('f-hora-err');
+    if (!noPhoto && !['morning','evening'].includes(period.value)) { e.preventDefault(); period.setAttribute('aria-invalid','true'); periodError.hidden=false; period.focus(); return; }
+    period.removeAttribute('aria-invalid'); periodError.hidden=true;
     const message=noPhoto ? ({pt:'Olá! Sou {nome}. Gostaria de um orçamento para {pacote}.',es:'¡Hola! Soy {nome}. Quisiera un presupuesto para {pacote}.',en:'Hello! I am {nome}. I would like a quote for {pacote}.'}[locale] || tpl) : tpl;
     const fields={nome:v('f-nome').normalize('NFC'),pacote:sel('f-pacote'),local:sel('f-local'),hora:sel('f-hora').toLowerCase()};
     document.getElementById('f-text').value = message.replace(/\{(nome|pacote|local|hora)\}/g, (_,key)=>fields[key]);
   });
 
-  if(form){const pkg=document.getElementById('f-pacote');const update=()=>{const edit=pkg.selectedIndex===4;form.querySelectorAll('[data-photo-field]').forEach(el=>{el.hidden=edit;el.querySelector('select').disabled=edit})};pkg.addEventListener('change',update);update()}
+  if(form){const period=document.getElementById('f-hora');period.addEventListener('change',()=>{period.removeAttribute('aria-invalid');document.getElementById('f-hora-err').hidden=true});const pkg=document.getElementById('f-pacote');const update=()=>{const edit=pkg.selectedIndex===4;form.querySelectorAll('[data-photo-field]').forEach(el=>{el.hidden=edit;el.querySelector('select').disabled=edit})};pkg.addEventListener('change',update);update()}
 
   /* ---------- lightbox: the frame grows into the screen */
   const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), lbNo = lb.querySelector('.lb__no');

@@ -128,7 +128,7 @@
 <script defer src="js/vendor/lenis.min.js?v=20261130u"></script>
 <script defer src="js/lens.js?v=20261130u"></script>
 <script defer src="js/mark.js?v=20261130u"></script>
-<script defer src="js/castle.js?v=20261202a"></script>
+<script defer src="js/castle.js?v=20261202b"></script>
 <script defer src="js/fx.js?v=20261130u"></script>
 <script defer src="js/book.js?v=20261130u"></script>
 <script defer src="js/reel.js?v=20261130u"></script>
@@ -569,7 +569,7 @@
         <div class="field" data-photo-field><label data-i18n="t166" for="f-local">Local</label>
           <select id="f-local"><option>Parque Anauá</option><option data-i18n="t167">Orla do Rio Branco</option><option>Centro</option><option data-i18n="t168">A combinar</option></select></div>
         <div class="field" data-photo-field><label data-i18n="t169" for="f-hora">Horário</label>
-          <select id="f-hora"><option data-i18n="t170">Fim de tarde</option><option data-i18n="t171">Manhã cedo</option><option data-i18n="t172">Outro horário</option></select></div>
+          <select id="f-hora" required aria-describedby="f-hora-err"><option value="" data-i18n="periodChoose">Escolha um período</option><option value="morning" data-i18n="t171">Manhã</option><option value="evening" data-i18n="t170">Fim de tarde</option></select><p id="f-hora-err" class="field__err" data-i18n="periodError" hidden>Escolha um período para a sessão.</p></div>
         <div class="field field--full"><label data-i18n="t173" for="f-nome">Seu nome</label>
           <input id="f-nome" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-nome-err">
           <p data-i18n="t174" class="field__err" id="f-nome-err" hidden>Escreva o seu nome para a mensagem.</p></div>
@@ -607,7 +607,7 @@
 </footer>
 
 <div data-i18n-aria-label="a022" class="lb" role="dialog" aria-modal="true" aria-label="Foto em tamanho grande"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="lb__no"></span><button data-i18n-aria-label="a023" class="lb__close" type="button" aria-label="Fechar">&times;</button></div>
-<script src="js/i18n.js?v=20261201domain"></script>
+<script src="js/i18n.js?v=20261202b"></script>
 <script defer src="/js/locale-links.js?v=1"></script>
 </body>
 </html>
