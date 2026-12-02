@@ -21,3 +21,6 @@ Verification: Chromium mobile localhost isolated worktree, 15/15 checks passed (
 
 ## Infrastructure A06/A08-A12 — 2026-12-02
 Gitleaks working-tree scan zero findings; not a full history audit. Cloudflare OAuth Pages write verified and existing castle-members-preview listed, no deploy. Supabase connector internal error and MCP HTTP 502, no shared database changes. Recovery tooling lockfile, preflight and browser smoke test added under _qa/infra. Chromium/Firefox/WebKit and Sharp/Axe imports verified. Available RAM 2.43 GiB, disk 31 GB; sequential browser runs, no unrelated process termination. Automation manager previously returned 404; no schedule change. npm audit returned nonzero; review before declaring security complete. No production changes.
+
+## A06/A09 follow-up
+Removed optional vulnerable Wrangler and glTF Transform dependencies from isolated QA manifest rather than force-downgrading. npm audit 0 findings (previously 7); clean npm ci and all three browser smoke tests, Sharp and Axe passed. External Box copies remain excluded from Castle use pending remediation. Supabase MCP and API endpoints now HTTP 401 unauthenticated as expected; authenticated connector listed active healthy shared project. No database writes. No production deployment.
