@@ -22,8 +22,8 @@ createServer(async (request, response) => {
     return;
   }
   try {
-    if (!url.pathname.startsWith(prefix)) throw new Error('Outside project');
-    let file = resolve(root, decodeURIComponent(url.pathname.slice(prefix.length)));
+    const path = url.pathname.startsWith(prefix) ? url.pathname.slice(prefix.length) : url.pathname.slice(1);
+    let file = resolve(root, decodeURIComponent(path));
     if (file !== root && !file.startsWith(root + sep)) throw new Error('Outside project');
     if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
     const body = await readFile(file);

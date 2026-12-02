@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
+import { siteURL } from './site-url.mjs';
 
 const systemChromium = process.env.CASTLE_CHROMIUM;
-const defaultURL = 'http://127.0.0.1:4173/castle-photography-web/';
 
 export default defineConfig({
   testDir: '.',
@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 3,
   use: {
-    baseURL: process.env.CASTLE_URL || defaultURL,
+    baseURL: siteURL,
+    locale: 'pt-BR',
     viewport: { width: 390, height: 844 },
     colorScheme: 'dark',
     reducedMotion: 'reduce',
@@ -31,7 +32,7 @@ export default defineConfig({
   ],
   webServer: process.env.CASTLE_URL ? undefined : {
     command: 'node serve.mjs',
-    url: defaultURL,
+    url: siteURL,
     reuseExistingServer: false
   }
 });

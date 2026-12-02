@@ -1,8 +1,8 @@
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
+import { siteURL } from './site-url.mjs';
 
-const url = process.env.CASTLE_URL || 'http://127.0.0.1:4173/castle-photography-web/';
 const label = process.env.CASTLE_LABEL || 'local';
 const output = resolve('artifacts', 'captures', label);
 const browser = await chromium.launch({ executablePath: process.env.CASTLE_CHROMIUM });
@@ -19,7 +19,7 @@ try {
       const page = await browser.newPage({
         viewport: { width, height }, deviceScaleFactor: width === 390 ? 3 : 1, colorScheme, reducedMotion: 'reduce'
       });
-      await page.goto(url);
+      await page.goto(siteURL);
       await page.locator('.hero__print img').evaluate(image => image.decode());
       await capture(page, 'hero-' + width + 'x' + height + '-' + colorScheme);
       if (width === 390) {
@@ -36,7 +36,7 @@ try {
   }
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: 'dark' });
   await page.route(/\/js\/castle\.js(?:\?.*)?$/, route => route.abort());
-  await page.goto(url);
+  await page.goto(siteURL);
   await page.locator('.hero__print img').evaluate(image => image.decode());
   await capture(page, 'hero-script-aborted');
 } finally {
