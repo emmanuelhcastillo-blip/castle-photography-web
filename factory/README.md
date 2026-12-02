@@ -9,3 +9,6 @@ Branch from current main. Do not publish the candidate homepage entry until appr
 
 
 Commercial design: [MEMBERSHIP.md](MEMBERSHIP.md). Candidate adds member navigation and mid-page offer, not deployed. Full castle architectural render and bilingual authentication remain separate unfinished work.
+
+
+Integrated project flow: see [INTEGRATED-SERVICES.md](INTEGRATED-SERVICES.md). New schema is additive. Guest workspace is public, private history requires verified auth.
