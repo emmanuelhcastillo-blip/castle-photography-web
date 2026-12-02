@@ -13,6 +13,6 @@ try{for(const width of [1440,1024,390,320])for(const lang of ['pt','es']){
  assert.deepEqual(await p.locator('.members-price').allTextContents(),[119,299,579].map(n=>'R$ '+n+(lang==='es'?'/mes':'/mês')));assert.equal(await p.locator('.members-delivery').count(),3);assert.doesNotMatch(await p.locator('#membros').textContent(),/cr[eé]ditos?|credits?/i);await p.locator('.members-plan--focus a').click();
  await p.waitForFunction(()=>document.querySelector('[data-mode=signup]')?.getAttribute('aria-pressed')==='true');
  assert.match(await p.locator('#plan-interest').innerText(),/299/);
- assert.equal(await p.locator('#workspace').isVisible(),false);
+ assert.equal(await p.locator('#private-history').isVisible(),false);assert.equal(await p.locator('#plan').inputValue(),'circulo');
  assert.deepEqual(errors,[]);console.log(width,lang,'passed');await p.close();
 }}finally{await browser.close()}
