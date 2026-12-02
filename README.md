@@ -1,6 +1,6 @@
 # Castle Photography
 
-Portfólio de Emmanuel H. Castillo, fotógrafo em Boa Vista, Roraima. A página principal é publicada no [GitHub Pages](https://emmanuelhcastillo-blip.github.io/castle-photography-web/).
+Portfólio de Emmanuel H. Castillo, fotógrafo em Boa Vista, Roraima. A página principal é publicada no [GitHub Pages](https://castlecreative.pro/).
 
 ## Arquitetura
 
@@ -8,7 +8,7 @@ Portfólio de Emmanuel H. Castillo, fotógrafo em Boa Vista, Roraima. A página 
 - `css/castle.css` reúne a identidade visual, os temas Papel e Câmara escura e o layout responsivo. O tema usa a preferência do sistema até o visitante escolher outro. A escolha fica no navegador.
 - `js/castle.js` ativa filtros, diálogo de fotos, tema e preparação da mensagem de sessão. O formulário monta apenas o parâmetro `text` e abre o WhatsApp. A confirmação de disponibilidade e o pagamento acontecem em conversa com Emmanuel.
 - `js/lens.js` é um módulo carregado no primeiro movimento do mouse sobre a fotografia, em telas elegíveis. A foto HTML é a base. A lente usa o mesmo arquivo, só desenha durante a interação e solta a camada visível quando o contexto falha.
-- `antigua/`, `studio/`, `studio-next/` e `studio-v8/` guardam as edições anteriores e seus recursos. O sitemap principal lista a página atual e a de privacidade.
+- `antigua/`, `studio/`, `studio-next/` e `studio-v8/` guardam as edições anteriores e seus recursos; não fazem parte da publicação atual (ver _config.yml). O sitemap lista as páginas atuais no domínio próprio.
 
 Ao alterar CSS ou JavaScript, atualize o parâmetro de versão nos HTMLs e na importação de `lens.js` para que o Pages sirva os arquivos atuais mesmo com a versão anterior em cache.
 

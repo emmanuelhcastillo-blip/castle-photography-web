@@ -1,0 +1,14 @@
+# Public deployment only; historical source remains versioned in Git.
+url: "https://castlecreative.pro"
+baseurl: ""
+exclude:
+  - antigua
+  - studio
+  - studio-next
+  - studio-v8
+  - docs
+  - _qa
+  - README.md
+  - AUDIT_REPORT.md
+  - MEGA_PROMPT_CASTLE_10K.md
+  - "foto-*.jpg"
