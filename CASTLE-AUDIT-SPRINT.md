@@ -13,3 +13,6 @@ Source audit: main 1f96796, member preview cc19b2e. Public site: 34 imgs (32 laz
 Minimal editorial functional; original typography/palette; no literal castles, fantasy, generated concept images, repetitive cards, ornamental icons or forced symmetry. Real tested browser layouts. Preserve portfolio, prices, bookings, routes, public contacts. Commit each change and log checks, blockers, next work. 
 ## First cycle
 Code staged in release/audit-sprint-20261202. Verify before main promotion. Remaining actions are not complete.
+
+## Cycle 2 — localization release candidate
+Public critical fixes are in main 89d1a94. New locale-links module preserves explicit language on internal navigation, translates service-link labels, and routes legal links to static ES/EN versions with reciprocal hreflang and localized metadata. Legal translations preserve existing terms verbatim in substance; independent LGPD/consumer-law review and policy revision remain open. Service landing pages themselves remain PT pending full translations. Validate candidate with actual browser before main promotion. Next: localize four service pages and premium control labels, consolidate shared locale resolver, performance baseline, creative benchmark before visual redesign.
