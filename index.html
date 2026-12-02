@@ -132,7 +132,8 @@
 <script defer src="js/fx.js?v=20261130u"></script>
 <script defer src="js/book.js?v=20261130u"></script>
 <script defer src="js/reel.js?v=20261130u"></script>
-<link rel="stylesheet" href="css/factory-entry.css">
+<link rel="stylesheet" href="css/factory-entry.css?v=2">
+<script defer src="js/members-copy.js?v=2"></script>
 </head>
 <body>
 <a data-i18n="t001" class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -154,6 +155,7 @@
     <li><a data-i18n="t005" href="#precos">Ingressos</a></li>
     <li><a data-i18n="t006" href="#edicao">Edição</a></li>
     <li><a data-i18n="t007" href="#duvidas">Dúvidas</a></li>
+    <li><a class="members-nav" href="#membros"><span data-member-copy="nav">Membros</span></a></li>
   </ul></nav>
   <div class="nav__right">
     <details class="langpick">
@@ -176,6 +178,8 @@
         <a data-i18n="t012" href="#edicao">Edição</a>
         <a data-i18n="t013" href="#parcerias">Parcerias</a>
         <a data-i18n="t014" href="#duvidas">Dúvidas</a>
+        <a class="members-nav" href="#membros"><span data-member-copy="nav">Membros</span></a>
+        <a data-member-link href="factory/#access"><span data-member-copy="navAccess">Entrar no Castelo</span></a>
         <a data-i18n="t015" href="#reservar">Reservar</a>
       </nav>
     </details>
@@ -187,7 +191,6 @@
 <main id="conteudo">
   <section class="hero" id="top" aria-labelledby="hero-h">
     <a class="simple-tab" href="simple.html" data-i18n="t189">Modo simples</a>
-    <a class="factory-entry" href="factory/" aria-label="Castle Factory · Área de membros"><span aria-hidden="true">◉</span> <span>CASTLE FACTORY</span><small>ÁREA DE MEMBROS ↗</small></a>
     <canvas class="fx-dust" data-fx="dust" aria-hidden="true"></canvas><span class="leak leak--a" aria-hidden="true"></span><span class="leak leak--b" aria-hidden="true"></span>
     <div class="hero__type" aria-hidden="true"><span class="hero__castle">Castle</span><span class="hero__photo">Photography</span></div>
     <figure data-i18n-data-cursor="a007" class="hero__print" data-cursor="Olhar">
@@ -476,6 +479,7 @@
     </div>
   </section>
 
+<section class="sec castle-members" id="membros" aria-labelledby="members-h"><div class="members-wrap"><p class="slate"><span data-member-copy="kicker">CASTLE / CÍRCULO DE MEMBROS</span></p><h2 class="d" id="members-h"><span data-member-copy="title">Sua marca tem um lugar aqui.</span></h2><p class="members-lead"><span data-member-copy="lead">Não comece do zero a cada projeto. Um parceiro criativo que conhece sua marca, com créditos para design, vídeo, fotografia e web.</span></p><div class="members-actions"><a class="members-cta" data-member-link href="factory/?mode=signup#access"><span data-member-copy="free">Criar conta grátis</span></a><a data-member-link href="factory/#access"><span data-member-copy="signin">Já sou membro</span> ↗</a></div><p class="members-note"><span data-member-copy="proposed">Planos propostos · Ainda sem contratação ou cobrança.</span></p><div class="members-plans"><article class="members-plan"><p class="members-index">01 / <span data-member-copy="chaveName">Chave</span></p><h3 class="members-price">R$ 149<small><span data-member-copy="month">/mês</span></small></h3><p><span data-member-copy="chaveDesc">Para quem precisa de pequenas criações todo mês.</span></p><p class="members-credit"><strong>2</strong> <span data-member-copy="creditLabel">créditos mensais</span></p><p><span data-member-copy="chavePriority">Resposta em até 2 dias úteis</span></p><p><span data-member-copy="extra">Crédito extra: R$</span> 75</p><a class="members-outline" data-member-link href="factory/?mode=signup&amp;plan=chave#access"><span data-member-copy="select">Tenho interesse</span> ↗</a></article><article class="members-plan members-plan--focus"><p class="members-index">02 / <span data-member-copy="circuloName">Círculo</span></p><p class="members-recommended"><span data-member-copy="recommended">Para negócios recorrentes</span></p><h3 class="members-price">R$ 349<small><span data-member-copy="month">/mês</span></small></h3><p><span data-member-copy="circuloDesc">Para negócios que precisam de conteúdo constante.</span></p><p class="members-credit"><strong>5</strong> <span data-member-copy="creditLabel">créditos mensais</span></p><p><span data-member-copy="circuloPriority">Resposta em até 1 dia útil</span></p><p><span data-member-copy="extra">Crédito extra: R$</span> 70</p><a class="members-outline" data-member-link href="factory/?mode=signup&amp;plan=circulo#access"><span data-member-copy="select">Tenho interesse</span> ↗</a></article><article class="members-plan"><p class="members-index">03 / <span data-member-copy="coroaName">Coroa</span></p><h3 class="members-price">R$ 649<small><span data-member-copy="month">/mês</span></small></h3><p><span data-member-copy="coroaDesc">Para marcas que precisam de um parceiro criativo.</span></p><p class="members-credit"><strong>10</strong> <span data-member-copy="creditLabel">créditos mensais</span></p><p><span data-member-copy="coroaPriority">Fila preferencial e resposta em até 1 dia útil</span></p><p><span data-member-copy="extra">Crédito extra: R$</span> 65</p><a class="members-outline" data-member-link href="factory/?mode=signup&amp;plan=coroa#access"><span data-member-copy="select">Tenho interesse</span> ↗</a></article></div><details class="members-rules"><summary><span data-member-copy="rulesTitle">Como funcionam os créditos?</span></summary><p><span data-member-copy="rules">1 crédito = até 30 minutos de produção acordada. Arte simples ou ajuste pontual: a partir de 1 crédito; Reel simples com material enviado: a partir de 2. Projetos maiores, ensaios presenciais, domínio, hospedagem e custos externos: orçamento separado. Créditos válidos no ciclo mensal. Prazo de resposta não é prazo de entrega.</span></p><p><span data-member-copy="terms">Proposta experimental. Antes de contratar: escopo, preço, renovação, cancelamento e direito de arrependimento serão apresentados. Nenhum plano é ativado ao criar conta.</span></p></details></div></section>
   <section class="sec" id="sobre" aria-labelledby="sobre-h">
     <div class="about">
       <div class="about__stage">
