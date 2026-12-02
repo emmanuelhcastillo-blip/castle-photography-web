@@ -151,7 +151,9 @@
       const menu = a.closest('details'); if (menu) menu.open = false;
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = document.getElementById(id.slice(1)); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: 0, duration: 1.6 });
+      e.preventDefault();
+      if (location.hash !== id) history.pushState(null, '', id);
+      lenis.scrollTo(t, { offset: 0, duration: 1.6 });
     }));
   }
 

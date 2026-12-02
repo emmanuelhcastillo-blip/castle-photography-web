@@ -34,7 +34,7 @@ test('mobile navigation closes after selecting an anchor', async ({page}) => {
 });
 test('theme persists and simple mode works', async ({page}) => {
   await page.goto('./?lang=pt');
-  await page.locator('[data-theme-toggle]').first().click();
+  await page.locator('footer [data-theme-toggle]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme','light');
