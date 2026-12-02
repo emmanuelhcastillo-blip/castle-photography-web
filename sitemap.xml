@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://castlecreative.pro/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://castlecreative.pro/img/foto-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/foto-fumaca.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/foto-vento.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/capa-bykat.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/capa-futebol.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/capa-venus.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/foto-buganvilia.webp</image:loc></image:image>
+    <image:image><image:loc>https://castlecreative.pro/img/foto-lua.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://castlecreative.pro/simple.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://castlecreative.pro/termos.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://castlecreative.pro/privacidade.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url><loc>https://castlecreative.pro/fotografo-boa-vista/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://castlecreative.pro/criacao-de-sites-boa-vista/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://castlecreative.pro/edicao-de-video-reels/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://castlecreative.pro/design-publicidade-boa-vista/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://castlecreative.pro/es/privacidad/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://castlecreative.pro/es/terminos/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://castlecreative.pro/en/privacy/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://castlecreative.pro/en/terms/</loc><lastmod>2026-12-02</lastmod></url>
+</urlset>
