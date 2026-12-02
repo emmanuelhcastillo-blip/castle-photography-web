@@ -12,3 +12,6 @@ exclude:
   - AUDIT_REPORT.md
   - MEGA_PROMPT_CASTLE_10K.md
   - "foto-*.jpg"
+  - AGENTS.md
+  - CASTLE-MASTER-INDEX.md
+  - CASTLE-AUDIT-SPRINT.md
