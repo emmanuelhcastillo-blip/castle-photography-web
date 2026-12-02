@@ -39,12 +39,18 @@
   if (form) form.addEventListener('submit', e => {
     const v = id => document.getElementById(id).value.trim();
     const nome = document.getElementById('f-nome'), err = document.getElementById('f-nome-err');
-    if (!v('f-nome')) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
+    if (!v('f-nome') || v('f-nome').length > 80 || /[\u0000-\u001f\u007f]/.test(v('f-nome'))) { e.preventDefault(); nome.setAttribute('aria-invalid', 'true'); err.hidden = false; nome.focus(); return; }
     nome.removeAttribute('aria-invalid'); err.hidden = true;
     const sel = id => { const el = document.getElementById(id); return el.options ? el.options[el.selectedIndex].text.trim() : el.value.trim(); };
     const tpl = (window.CASTLE_I18N && CASTLE_I18N.t('_form')) || 'Olá! Sou {nome}. Quero reservar: {pacote}. Local: {local}. Horário: {hora}. Pode me passar os dias disponíveis?';
-    document.getElementById('f-text').value = tpl.replace('{nome}', v('f-nome')).replace('{pacote}', sel('f-pacote')).replace('{local}', sel('f-local')).replace('{hora}', sel('f-hora').toLowerCase());
+    const locale=root.dataset.lang || 'pt';
+    const noPhoto=document.getElementById('f-pacote').selectedIndex===4;
+    const message=noPhoto ? ({pt:'Olá! Sou {nome}. Gostaria de um orçamento para {pacote}.',es:'¡Hola! Soy {nome}. Quisiera un presupuesto para {pacote}.',en:'Hello! I am {nome}. I would like a quote for {pacote}.'}[locale] || tpl) : tpl;
+    const fields={nome:v('f-nome').normalize('NFC'),pacote:sel('f-pacote'),local:sel('f-local'),hora:sel('f-hora').toLowerCase()};
+    document.getElementById('f-text').value = message.replace(/\{(nome|pacote|local|hora)\}/g, (_,key)=>fields[key]);
   });
+
+  if(form){const pkg=document.getElementById('f-pacote');const update=()=>{const edit=pkg.selectedIndex===4;form.querySelectorAll('[data-photo-field]').forEach(el=>{el.hidden=edit;el.querySelector('select').disabled=edit})};pkg.addEventListener('change',update);update()}
 
   /* ---------- lightbox: the frame grows into the screen */
   const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), lbNo = lb.querySelector('.lb__no');
@@ -69,7 +75,7 @@
   }
   document.querySelectorAll('.frame, .cover').forEach(f => f.addEventListener('click', () => openLb(f)));
   lb.addEventListener('click', closeLb);
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+  addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if(e.key==='Tab'){e.preventDefault();lb.querySelector('.lb__close').focus();} });
 
   /* ---------- nav: light over the opening shot, paper after it, hides while reading down */
   const nav = document.querySelector('.nav'), hero = document.querySelector('.hero');

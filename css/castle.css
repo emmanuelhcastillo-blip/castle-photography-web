@@ -409,3 +409,6 @@ h2.d { font-size: clamp(52px, 8.6vw, 148px); }
 .legal a:not(.ulink) { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .legal > p:last-child { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 body:has(.legal) .nav { color: var(--ink); background: color-mix(in oklab, var(--bg) 85%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+/* Audit: contrast of outlined display text and form labels; visible keyboard focus. */
+.reel__row span:nth-child(even){color:var(--ink);-webkit-text-stroke:0}.book__text .slate{color:var(--ink)}#form-reserva [hidden]{display:none!important}
