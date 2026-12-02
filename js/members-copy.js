@@ -1,1 +1,115 @@
-(()=>{'use strict';const d={"unit":["Escolha o plano pelo que você recebe. Conta gratuita; contratação opcional.","Elige el plan por lo que recibes. Cuenta gratuita; contratación opcional.","Choose by what you receive. Free account; optional subscription."],"nav":["O Castelo","El Castillo","The Castle"],"navAccess":["Conheça o Castelo","Conoce el Castillo","Discover the Castle"],"kicker":["CASTLE / CÍRCULO DE MEMBROS","CASTLE / CÍRCULO DE MIEMBROS","CASTLE / MEMBERS' CIRCLE"],"title":["Sua marca tem um lugar aqui.","Tu marca tiene un lugar aquí.","Your brand has a place here."],"lead":["Seu parceiro criativo todo mês. Receba artes e vídeos prontos para publicar, com preços especiais para outros serviços.","Tu aliado creativo cada mes. Recibe diseños y vídeos listos para publicar, con precios especiales en otros servicios.","Your creative partner every month. Get ready-to-publish artwork and videos, with member pricing on other services."],"free":["Criar conta grátis","Crear cuenta gratis","Create a free account"],"signin":["Já sou membro","Ya soy miembro","I am a member"],"proposed":["Planos propostos · Ainda sem contratação ou cobrança.","Planes propuestos · Aún sin contratación ni cobros.","Proposed plans · No purchase or payment yet."],"month":["/mês","/mes","/month"],"recommended":["Para quem publica toda semana","Para quienes publican cada semana","For weekly content"],"select":["Tenho interesse","Me interesa","I'm interested"],"rulesTitle":["O que está incluído?","¿Qué está incluido?","What's included?"],"rules":["Artes estáticas em um formato; Reels de até 30 segundos com material fornecido pelo cliente, cortes, legendas e cor básica. Cada arte pode ser substituída por edição básica de 3 fotos enviadas. Uma rodada de ajustes por entrega. Atualização de site: troca de texto, imagem ou link em página existente, até 30 minutos, quando houver acesso. Desconto sobre a mão de obra dos serviços extras de fotografia, vídeo, design e web, sobre orçamento normal, sem acumular com outras promoções. Filmagem, motion avançado, criação de sites completos, domínio, hospedagem e custos de terceiros são orçados à parte. Entregas dentro do mês conforme calendário acordado; itens não acumulam, sujeito aos direitos do consumidor. Prazo de resposta não é prazo de entrega.","Diseños estáticos en un formato; reels de hasta 30 segundos con material del cliente, cortes, subtítulos y color básico. Cada diseño puede sustituirse por edición básica de 3 fotos aportadas. Una ronda de ajustes por entrega. Actualización web: cambio de texto, imagen o enlace en una página existente, hasta 30 minutos, si hay acceso. Descuento sobre la mano de obra de servicios adicionales de fotografía, vídeo, diseño y web, sobre presupuesto habitual, no acumulable con otras promociones. Filmación, motion avanzado, webs completas, dominio, alojamiento y costes de terceros se presupuestan aparte. Entregas durante el mes según calendario acordado; no se acumulan, sujeto a los derechos del consumidor. El plazo de respuesta no es el de entrega.","Static designs in one format; reels up to 30 seconds from client footage with cuts, captions and basic color. Each design can be exchanged for basic editing of 3 supplied photos. One revision round per delivery. Site update: text, image or link change on an existing page, up to 30 minutes, subject to access. Discount applies to labor on normally quoted additional photography, video, design and web services, not combined with other promotions. Filming, advanced motion, full sites, domain, hosting and third-party costs are separate. Deliveries during the month as agreed; no rollover subject to consumer rights. Reply time is not delivery time."],"terms":["Proposta experimental. Antes de contratar: escopo, preço, renovação, cancelamento e direito de arrependimento serão apresentados. Nenhum plano é ativado ao criar conta.","Propuesta experimental. Antes de contratar: alcance, precio, renovación, cancelación y derecho de desistimiento serán presentados. Crear cuenta no activa ningún plan.","Experimental offer. Scope, price, renewal, cancellation and withdrawal rights will be shown before purchase. Account creation does not activate a plan."],"chaveName":["Chave","Llave","Key"],"chaveDesc":["Para começar a divulgar sua marca.","Para empezar a promocionar tu marca.","For getting your brand noticed."],"chavePriority":["Resposta em até 2 dias úteis","Respuesta en hasta 2 días hábiles","Reply within 2 business days"],"circuloName":["Círculo","Círculo","Circle"],"circuloDesc":["Para manter suas redes ativas todo mês.","Para mantener tus redes activas cada mes.","For keeping your social media active."],"circuloPriority":["Resposta em até 1 dia útil","Respuesta en hasta 1 día hábil","Reply within 1 business day"],"coroaName":["Coroa","Corona","Crown"],"coroaDesc":["Para negócios que querem conteúdo e site em dia.","Para negocios que quieren contenido y una web al día.","For businesses that want content and website updates."],"coroaPriority":["Resposta em até 1 dia útil e prioridade na fila","Respuesta en hasta 1 día hábil y prioridad en la cola","Reply within 1 business day and priority scheduling"],"chaveDeliver":["2 artes para redes sociais OU 1 Reel editado por mês","2 diseños para redes sociales O 1 reel editado al mes","2 social media designs OR 1 edited reel per month"],"circuloDeliver":["2 artes para redes sociais E 2 Reels editados por mês","2 diseños para redes sociales Y 2 reels editados al mes","2 social media designs AND 2 edited reels per month"],"coroaDeliver":["4 artes para redes sociais E 4 Reels editados por mês","4 diseños para redes sociales Y 4 reels editados al mes","4 social media designs AND 4 edited reels per month"],"photoSwap":["Pode trocar cada arte por edição básica de 3 fotos","Puedes cambiar cada diseño por la edición básica de 3 fotos","Swap each design for basic editing of 3 photos"],"oneRevision":["1 rodada de ajustes por entrega","1 ronda de ajustes por entrega","1 revision round per delivery"],"chaveDiscount":["5% de desconto em serviços extras elegíveis","5% de descuento en servicios adicionales elegibles","5% off eligible additional services"],"circuloDiscount":["10% de desconto em serviços extras elegíveis","10% de descuento en servicios adicionales elegibles","10% off eligible additional services"],"coroaDiscount":["15% de desconto em serviços extras elegíveis","15% de descuento en servicios adicionales elegibles","15% off eligible additional services"],"webUpdate":["1 atualização simples de site existente por mês","1 actualización sencilla de una web existente al mes","1 minor update to an existing website per month"],"history":["Histórico privado de solicitações","Historial privado de solicitudes","Private request history"],"gateTitle":["Nem todo projeto precisa começar do zero.","No todo proyecto debería empezar desde cero.","Not every project needs to start from scratch."],"gateLead":["Fotografia, vídeo, design e sites. Uma direção criativa para quem quer continuidade.","Fotografía, vídeo, diseño y webs. Una dirección creativa para quienes buscan continuidad.","Photography, video, design and websites. One creative direction for those who value continuity."],"gateCTA":["Conhecer as assinaturas","Descubrir las membresías","Explore memberships"],"gateBenefits":["Produção recorrente · Condições por plano · Prioridade de atendimento","Producción recurrente · Condiciones según plan · Atención prioritaria","Ongoing production · Plan-specific terms · Priority support"],"gateNote":["Assinaturas em preparação. Sem cobrança.","Suscripciones en preparación. Sin cobros.","Memberships in preparation. No charges."],"previewTitle":["Um espaço para sua marca.","Un espacio para tu marca.","A space for your brand."],"previewLead":["Fotografia, vídeo, design, sites e publicidade com uma única direção criativa. Estamos preparando o espaço privado do Castelo.","Fotografía, vídeo, diseño, webs y publicidad con una sola dirección creativa. Estamos preparando el espacio privado del Castillo.","Photography, video, design, websites and advertising under one creative direction. Our private member area is in preparation."],"previewContact":["Conversar sobre meu projeto","Conversar sobre mi proyecto","Discuss my project"],"previewBack":["Voltar ao portfólio","Volver al portafolio","Back to the portfolio"],"previewNotice":["Conheça a proposta sem compromisso. Cadastro, assinaturas e pagamentos ainda não estão disponíveis.","Conoce la propuesta sin compromiso. Registro, suscripciones y pagos aún no están disponibles.","Explore the offer without commitment. Registration, subscriptions and payments are not yet available."],"previewPlans":["Membros terão acesso a propostas integradas, condições especiais de contratação e atendimento prioritário conforme o plano escolhido.","Los miembros tendrán acceso a propuestas integrales, condiciones especiales de contratación y atención prioritaria según el plan elegido.","Members will have access to integrated proposals, special service conditions and priority according to their selected plan."],"gateKicker":["CASTLE / MEMBROS","CASTLE / MIEMBROS","CASTLE / MEMBERS"],"gateCaption":["O próximo capítulo","El siguiente capítulo","The next chapter"],"previewPortal":["Explorar o portal de membros (teste)","Explorar el portal de miembros (pruebas)","Explore the member portal (Portuguese)"],"previewPortalNote":["O portal de testes permite conhecer os planos e montar uma proposta. Não realize pagamentos; cadastro ainda em validação.","El portal de pruebas permite conocer los planes y preparar una propuesta. No realices pagos; registro aún en validación.","The test portal lets you explore plans and prepare a proposal in Portuguese. No payments; registration is still being validated."],"gateFAQ":["O que é Castle Members?","¿Qué es Castle Members?","What is Castle Members?"],"gateAnswer":["Uma proposta de parceria criativa contínua, com entregas e condições definidas por plano. Você pode conhecer a proposta e conversar comigo sem compromisso.","Una propuesta de colaboración creativa continua, con entregas y condiciones definidas según el plan. Puedes conocerla y conversar conmigo sin compromiso.","An ongoing creative partnership, with deliverables and terms defined by plan. Explore the offer and get in touch without commitment."],"gateFAQ2":["Já posso assinar?","¿Ya puedo suscribirme?","Can I subscribe now?"],"gateAnswer2":["Ainda não. O clube está em preparação; se tiver interesse, fale comigo pelo WhatsApp.","Todavía no. El club está en preparación; si te interesa, escríbeme por WhatsApp.","Not yet. Membership is in preparation; contact me on WhatsApp if interested."],"interestCTA":["Tenho interesse nas assinaturas","Me interesan las membresías","I'm interested in membership"],"interestMessage":["Olá! Tenho interesse nas futuras assinaturas Castle Members. Gostaria de conhecer as opções.","¡Hola! Me interesan las futuras membresías Castle Members. Quisiera conocer las opciones.","Hello! I'm interested in the upcoming Castle Members memberships. I'd like to learn about the options."]};const root=document.documentElement;function sync(){const raw=root.dataset.lang||root.lang.slice(0,2);const lang=['pt','es','en'].includes(raw)?raw:'pt';const i={pt:0,es:1,en:2}[lang];for(const e of document.querySelectorAll('[data-member-copy]')){const k=e.dataset.memberCopy;if(d[k])e.textContent=d[k][i]}for(const a of document.querySelectorAll('[data-member-interest]')){const u=new URL('https://wa.me/5595991476397');u.searchParams.set('text',d.interestMessage[i]);a.href=u.href}for(const a of document.querySelectorAll('[data-member-link]')){const u=new URL(a.href,location.href);u.searchParams.set('lang',a.hasAttribute('data-member-portal')&&lang==='en'?'pt':lang);a.href=u.href}}sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang','data-lang']})})();
+(() => {
+  'use strict';
+
+  const copy = {
+    nav: [
+      "O Castelo",
+      "El Castillo",
+      "The Castle"
+    ],
+    navAccess: [
+      "Conheça o Castelo",
+      "Conoce el Castillo",
+      "Discover the Castle"
+    ],
+    gateTitle: [
+      "Nem todo projeto precisa começar do zero.",
+      "No todo proyecto debería empezar desde cero.",
+      "Not every project needs to start from scratch."
+    ],
+    gateLead: [
+      "Fotografia, vídeo, design e sites. Uma direção criativa para quem quer continuidade.",
+      "Fotografía, vídeo, diseño y webs. Una dirección creativa para quienes buscan continuidad.",
+      "Photography, video, design and websites. One creative direction for those who value continuity."
+    ],
+    gateCTA: [
+      "Conhecer as assinaturas",
+      "Descubrir las membresías",
+      "Explore memberships"
+    ],
+    gateBenefits: [
+      "Produção recorrente · Condições por plano · Prioridade de atendimento",
+      "Producción recurrente · Condiciones según plan · Atención prioritaria",
+      "Ongoing production · Plan-specific terms · Priority support"
+    ],
+    gateNote: [
+      "Assinaturas em preparação. Sem cobrança.",
+      "Suscripciones en preparación. Sin cobros.",
+      "Memberships in preparation. No charges."
+    ],
+    previewBack: [
+      "Voltar ao portfólio",
+      "Volver al portafolio",
+      "Back to the portfolio"
+    ],
+    previewNotice: [
+      "Conheça a proposta sem compromisso. Cadastro, assinaturas e pagamentos ainda não estão disponíveis.",
+      "Conoce la propuesta sin compromiso. Registro, suscripciones y pagos aún no están disponibles.",
+      "Explore the offer without commitment. Registration, subscriptions and payments are not yet available."
+    ],
+    gateKicker: [
+      "CASTLE / MEMBROS",
+      "CASTLE / MIEMBROS",
+      "CASTLE / MEMBERS"
+    ],
+    gateFAQ: [
+      "O que é Castle Members?",
+      "¿Qué es Castle Members?",
+      "What is Castle Members?"
+    ],
+    gateAnswer: [
+      "Uma proposta de parceria criativa contínua, com entregas e condições definidas por plano. Você pode conhecer a proposta e conversar comigo sem compromisso.",
+      "Una propuesta de colaboración creativa continua, con entregas y condiciones definidas según el plan. Puedes conocerla y conversar conmigo sin compromiso.",
+      "An ongoing creative partnership, with deliverables and terms defined by plan. Explore the offer and get in touch without commitment."
+    ],
+    gateFAQ2: [
+      "Já posso assinar?",
+      "¿Ya puedo suscribirme?",
+      "Can I subscribe now?"
+    ],
+    gateAnswer2: [
+      "Ainda não. O clube está em preparação; se tiver interesse, fale comigo pelo WhatsApp.",
+      "Todavía no. El club está en preparación; si te interesa, escríbeme por WhatsApp.",
+      "Not yet. Membership is in preparation; contact me on WhatsApp if interested."
+    ],
+    interestCTA: [
+      "Tenho interesse nas assinaturas",
+      "Me interesan las membresías",
+      "I'm interested in membership"
+    ],
+    interestMessage: [
+      "Olá! Tenho interesse nas futuras assinaturas Castle Members. Gostaria de conhecer as opções.",
+      "¡Hola! Me interesan las futuras membresías Castle Members. Quisiera conocer las opciones.",
+      "Hello! I'm interested in the upcoming Castle Members memberships. I'd like to learn about the options."
+    ]
+  };
+  const localeIndex = { pt: 0, es: 1, en: 2 };
+  const root = document.documentElement;
+
+  function sync() {
+    const rawLanguage = root.dataset.lang || root.lang.slice(0, 2);
+    const language = Object.hasOwn(localeIndex, rawLanguage) ? rawLanguage : 'pt';
+    const index = localeIndex[language];
+
+    for (const element of document.querySelectorAll('[data-member-copy]')) {
+      const translation = copy[element.dataset.memberCopy];
+      if (Array.isArray(translation)) element.textContent = translation[index];
+    }
+    for (const link of document.querySelectorAll('[data-member-interest]')) {
+      const url = new URL('https://wa.me/5595991476397');
+      url.searchParams.set('text', copy.interestMessage[index]);
+      link.href = url.href;
+    }
+    for (const link of document.querySelectorAll('[data-member-link]')) {
+      const url = new URL(link.href, location.href);
+      url.searchParams.set('lang', language);
+      link.href = url.href;
+    }
+  }
+
+  sync();
+  new MutationObserver(sync).observe(root, {
+    attributes: true,
+    attributeFilter: ['lang', 'data-lang']
+  });
+})();
