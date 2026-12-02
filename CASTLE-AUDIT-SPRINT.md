@@ -24,3 +24,6 @@ Gitleaks working-tree scan zero findings; not a full history audit. Cloudflare O
 
 ## A06/A09 follow-up
 Removed optional vulnerable Wrangler and glTF Transform dependencies from isolated QA manifest rather than force-downgrading. npm audit 0 findings (previously 7); clean npm ci and all three browser smoke tests, Sharp and Axe passed. External Box copies remain excluded from Castle use pending remediation. Supabase MCP and API endpoints now HTTP 401 unauthenticated as expected; authenticated connector listed active healthy shared project. No database writes. No production deployment.
+
+## A10 recovery rehearsal
+2026-12-02: fresh detached worktree from bae5570, npm ci from lockfile, Chromium/Firefox/WebKit launch, Sharp WebP/AVIF and Axe import passed. Preflight secret scan passed, 2.19 GiB available RAM and 30 GiB disk. Removed only disposable rehearsal worktree. Full OS/Box snapshot restoration not attempted because machine is shared. QA npm audit zero findings; optional external tools still outside QA scope.
