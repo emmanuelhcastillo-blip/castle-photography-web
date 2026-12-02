@@ -6,7 +6,8 @@
     "test": "playwright test",
     "check": "node check.mjs",
     "lighthouse": "node lighthouse.mjs",
-    "capture": "node capture.mjs"
+    "capture": "node capture.mjs",
+    "check:vendor": "node check-vendor.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
