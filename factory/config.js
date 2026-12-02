@@ -1,2 +1,2 @@
-// Only a public URL and publishable key belong here. Never use a service-role key.
-export const config = {url:'https://mbikhficiiqczdhobdme.supabase.co',key:''};
+// Public browser key only. Authorization is enforced by RLS.
+export const config={url:'https://mbikhficiiqczdhobdme.supabase.co',key:"sb_publishable_fg69kU-bAxPYXTT8UmbOww_lzpCvWg5"};
