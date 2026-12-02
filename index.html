@@ -8,10 +8,16 @@
   (function(){var t;try{t=localStorage.getItem('castle-theme')}catch(e){}
   if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}
   var d=document.documentElement;d.dataset.theme=t;d.classList.add('js');
-  var L=null;try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('castle-lang')}catch(e){}
-  if(L!=='pt'&&L!=='es'&&L!=='en'){L=(navigator.language||'pt').slice(0,2).toLowerCase();if(L!=='es'&&L!=='en')L='pt'}
+  var u=new URL(location.href), fixed=d.dataset.routeLocale;
+  var home=u.pathname==='/'||u.pathname==='/index.html';
+  var requested=u.searchParams.get('lang');
+  if(!fixed&&home&&(requested==='es'||requested==='en')){
+    u.pathname='/'+requested+'/';u.searchParams.delete('lang');location.replace(u.href);return
+  }
+  var L=fixed||requested;
+  if(L!=='pt'&&L!=='es'&&L!=='en'){L='pt'}
   try{localStorage.setItem('castle-lang',L)}catch(e){}
-  d.dataset.lang=L;d.lang=L==='pt'?'pt-BR':L;if(L!=='pt'){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}
+  d.dataset.lang=L;d.lang=L==='pt'?'pt-BR':L;if(L!=='pt'&&!fixed){d.classList.add('i18n-wait');setTimeout(function(){d.classList.remove('i18n-wait')},2500)}
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-motion');
     try{if(!sessionStorage.getItem('castle-intro'))d.classList.add('js-intro')}catch(e){}
     setTimeout(function(){if(!window.gsap){d.classList.remove('js-motion','js-intro')}},3000)}})();
@@ -24,8 +30,8 @@
 <meta name="geo.placename" content="Boa Vista">
 <link rel="canonical" href="https://castlecreative.pro/">
 <link rel="alternate" hreflang="pt-BR" href="https://castlecreative.pro/">
-<link rel="alternate" hreflang="es" href="https://castlecreative.pro/?lang=es">
-<link rel="alternate" hreflang="en" href="https://castlecreative.pro/?lang=en">
+<link rel="alternate" hreflang="es" href="https://castlecreative.pro/es/">
+<link rel="alternate" hreflang="en" href="https://castlecreative.pro/en/">
 <link rel="alternate" hreflang="x-default" href="https://castlecreative.pro/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -161,9 +167,9 @@
     <details class="langpick">
       <summary aria-label="Idioma · Language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3z"/></svg><span class="langpick__cur">PT</span></summary>
       <ul>
-        <li><a href="?lang=pt" data-setlang="pt" hreflang="pt-BR" lang="pt-BR"><b>PT</b> Português</a></li>
-        <li><a href="?lang=es" data-setlang="es" hreflang="es" lang="es"><b>ES</b> Español</a></li>
-        <li><a href="?lang=en" data-setlang="en" hreflang="en" lang="en"><b>EN</b> English</a></li>
+        <li><a href="/" data-setlang="pt" hreflang="pt-BR" lang="pt-BR"><b>PT</b> Português</a></li>
+        <li><a href="/es/" data-setlang="es" hreflang="es" lang="es"><b>ES</b> Español</a></li>
+        <li><a href="/en/" data-setlang="en" hreflang="en" lang="en"><b>EN</b> English</a></li>
       </ul>
     </details>
     <a data-i18n-aria-label="a003" data-i18n-href="a004" class="nav__contact" href="https://wa.me/5595991476397?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Castle%20Photography%20e%20quero%20conversar%20sobre%20uma%20sess%C3%A3o." aria-label="Conversar pelo WhatsApp">
@@ -607,7 +613,7 @@
 </footer>
 
 <div data-i18n-aria-label="a022" class="lb" role="dialog" aria-modal="true" aria-label="Foto em tamanho grande"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="lb__no"></span><button data-i18n-aria-label="a023" class="lb__close" type="button" aria-label="Fechar">&times;</button></div>
-<script src="js/i18n.js?v=20261201domain"></script>
+<script src="js/i18n.js?v=20261202-home"></script>
 <script defer src="/js/locale-links.js?v=2"></script>
 </body>
 </html>
