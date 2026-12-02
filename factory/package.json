@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild app.js --bundle --format=esm --minify --outfile=dist/factory.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.89.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0"
+  }
+}
