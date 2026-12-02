@@ -3,3 +3,5 @@
 /* Match the portfolio's existing navigation opt-in, without a forced transition. */
 @view-transition { navigation:auto; }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(prefers-reduced-motion:reduce){@view-transition {navigation:none;}}
