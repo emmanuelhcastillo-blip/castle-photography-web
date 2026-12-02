@@ -5,7 +5,7 @@
   const d = document.documentElement, lang = d.dataset.lang || 'pt', T = D[lang] || {};
   const t = k => (T[k] != null ? T[k] : (D.pt[k] != null ? D.pt[k] : ''));
   window.CASTLE_I18N = { lang, t, locale: { pt: 'pt-BR', es: 'es', en: 'en' }[lang] };
-  if (lang !== 'pt') {
+  if (lang !== 'pt' && !d.dataset.routeLocale) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const v = T[el.dataset.i18n]; if (v == null) return;
       if (v.indexOf('<') > -1) { el.innerHTML = v; return; }
@@ -26,7 +26,9 @@
     a.addEventListener('click', e => {
       e.preventDefault();
       try { localStorage.setItem('castle-lang', a.dataset.setlang); sessionStorage.setItem('castle-intro', '1'); sessionStorage.setItem('castle-y', String(scrollY)); } catch (err) {}
-      const u = new URL(location.href); u.searchParams.set('lang', a.dataset.setlang); location.href = u.toString();
+      const u = new URL(a.href, location.href);
+      const now = new URL(location.href); now.searchParams.delete('lang');
+      u.search = now.search; u.hash = now.hash; location.href = u.href;
     });
   });
   document.querySelectorAll('.langpick__cur').forEach(s => { s.textContent = lang.toUpperCase(); });
