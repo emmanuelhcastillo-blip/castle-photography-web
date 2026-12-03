@@ -26,3 +26,6 @@ I03 promotion: integrated photography locale candidate 235a45e onto current main
 
 ## I04 — web development localization
 Static ES/EN landing pages, localized metadata, WhatsApp, navigation, reciprocal hreflang and sitemap. Existing CSS and assets unchanged. Legacy query redirects and cross-service routing extended; cache version 3. Local 18/18 browser/locale checks (web and photography, 390x844); initial assertion used CSS-transformed innerText, corrected to textContent. No external messages sent. Next I05 video and I06 design; hosted deployment and wider accessibility checks pending. Private roadmap fetched separately; SMTP remains gated.
+
+## I05 — video editing localization
+Added static ES/EN video editing pages, localized metadata, captions, WhatsApp and navigation, canonical/hreflang and sitemap. Existing design and imagery unchanged. Locale resolver v4 supports legacy query redirects. Local browser smoke tests 27/27 passed across video, web and photography, PT/ES/EN and Chromium/Firefox/WebKit at 390x844. No external messages sent. Hosted verification and I06 design remain pending.
